@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Button } from 'react-aria-components'
 import { TASTEBUDS_URL } from '@/lib/constants'
 
@@ -32,9 +32,16 @@ function dismissBanner() {
 export function TastebudsBanner() {
   const [visible, setVisible] = useState(false)
 
-  useEffect(() => {
+  const handleVisibilityChange = useCallback(() => {
     setVisible(!wasDismissedRecently())
   }, [])
+
+  useEffect(() => {
+    window.addEventListener('visibilitychange', handleVisibilityChange)
+    return () => {
+      window.removeEventListener('visibilitychange', handleVisibilityChange)
+    }
+  }, [handleVisibilityChange])
 
   if (!visible) return null
 
