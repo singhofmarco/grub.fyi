@@ -11,6 +11,19 @@ export function getDateKey(date: Date = new Date()): string {
  * Returns null if BLOB_READ_WRITE_TOKEN is missing (e.g. at build time) or on error.
  */
 export async function getRecipesForDate(dateKey: string): Promise<RecipesPayload | null> {
+  if (process.env.NODE_ENV === 'development') {
+    try {
+      const fs = await import('fs/promises')
+      const path = await import('path')
+      const filePath = path.join(process.cwd(), 'data', `recipes-${dateKey}.json`)
+      const data = await fs.readFile(filePath, 'utf-8')
+      return JSON.parse(data) as RecipesPayload
+    } catch (error) {
+      console.log(`No local data found for ${dateKey}`)
+      return null
+    }
+  }
+
   if (!process.env.BLOB_READ_WRITE_TOKEN) return null
   try {
     const prefix = `recipes-${dateKey}`
