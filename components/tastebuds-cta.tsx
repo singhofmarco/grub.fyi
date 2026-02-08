@@ -1,4 +1,4 @@
-const TASTEBUDS_URL = 'https://tastebudsai.com'
+import { TASTEBUDS_URL } from '@/lib/constants'
 
 export function TastebudsCta() {
   return (
