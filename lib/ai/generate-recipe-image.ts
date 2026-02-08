@@ -17,6 +17,11 @@ export async function generateAndOptimizeRecipeImage(recipeTitle: string): Promi
     model: openai.image('gpt-image-1.5'),
     prompt,
     size: IMAGE_SIZE,
+    providerOptions: {
+      openai: {
+        quality: 'low',
+      },
+    },
   })
   const uint8 = image.uint8Array
   const buffer = Buffer.from(uint8)
