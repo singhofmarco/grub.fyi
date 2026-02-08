@@ -4,7 +4,7 @@ import sharp from 'sharp'
 
 const IMAGE_SIZE = '1024x1024' as const
 const TARGET_WIDTH = 800
-const TARGET_HEIGHT = 600
+const TARGET_HEIGHT = 800
 const WEBP_QUALITY = 75
 
 /**
