@@ -33,7 +33,7 @@ function dismissBanner() {
 }
 
 export function TastebudsBanner() {
-  const [visible, setVisible] = useState(false)
+  const [visible, setVisible] = useState(() => !wasDismissedRecently())
 
   const handleVisibilityChange = useCallback(() => {
     setVisible(!wasDismissedRecently())
@@ -73,7 +73,7 @@ export function TastebudsBanner() {
             }}
           />
 
-          <div className="relative mx-auto max-w-5xl px-4 py-4">
+          <div className="relative mx-auto max-w-4xl px-4 py-4 sm:px-6">
             <div className="flex items-start gap-4">
               {/* Icon */}
               <motion.div
@@ -88,7 +88,7 @@ export function TastebudsBanner() {
               {/* Content */}
               <div className="flex-1 space-y-3">
                 <div className="text-sm">
-                  <span className="font-semibold text-foreground">Launching Feb 16:</span>{' '}
+                  <span className="font-semibold text-foreground">Launching soon:</span>{' '}
                   <a
                     href={TASTEBUDS_URL}
                     target="_blank"
@@ -97,9 +97,7 @@ export function TastebudsBanner() {
                   >
                     Tastebuds AI
                   </a>{' '}
-                  <span className="text-muted-foreground">
-                    — Generate unlimited custom recipes instantly
-                  </span>
+                  <span className="text-muted-foreground">— Generate custom recipes instantly</span>
                 </div>
 
                 <EmailSignupForm size="compact" className="max-w-md" />
