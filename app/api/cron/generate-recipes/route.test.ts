@@ -61,6 +61,7 @@ describe('GET /api/cron/generate-recipes', () => {
 
   beforeEach(() => {
     process.env = { ...originalEnv }
+    vi.clearAllMocks()
     vi.mocked(recipesExistForDate).mockResolvedValue(false)
     vi.mocked(generateAllRecipes).mockResolvedValue(mockBulkRecipes() as never)
     vi.mocked(generateAndOptimizeRecipeImage).mockResolvedValue(Buffer.from('image'))
@@ -128,5 +129,205 @@ describe('GET /api/cron/generate-recipes', () => {
     expect(response.status).toBe(200)
     expect(revalidatePath).toHaveBeenCalledTimes(1)
     expect(revalidatePath).toHaveBeenCalledWith('/')
+  })
+
+  it('returns early with success if recipes already exist for date', async () => {
+    process.env.CRON_SECRET = CRON_SECRET
+    vi.mocked(recipesExistForDate).mockResolvedValue(true)
+
+    const request = new Request('http://localhost:3000/api/cron/generate-recipes', {
+      headers: { authorization: `Bearer ${CRON_SECRET}` },
+    })
+    const response = await GET(request)
+
+    expect(response.status).toBe(200)
+    const body = await response.json()
+    expect(body.ok).toBe(true)
+    expect(body.message).toBe('Recipes already exist for today')
+    expect(body.date).toBe('2025-02-08')
+
+    // Should not call generation functions
+    expect(generateAllRecipes).not.toHaveBeenCalled()
+    expect(generateAndOptimizeRecipeImage).not.toHaveBeenCalled()
+    expect(uploadRecipes).not.toHaveBeenCalled()
+  })
+
+  it('returns 500 when bulk recipe generation fails', async () => {
+    process.env.CRON_SECRET = CRON_SECRET
+    process.env.BLOB_READ_WRITE_TOKEN = 'test-blob-token'
+    process.env.OPENAI_API_KEY = 'test-openai-key'
+
+    const error = new Error('OpenAI API timeout')
+    vi.mocked(generateAllRecipes).mockRejectedValue(error)
+
+    const request = new Request('http://localhost:3000/api/cron/generate-recipes', {
+      headers: { authorization: `Bearer ${CRON_SECRET}` },
+    })
+    const response = await GET(request)
+
+    expect(response.status).toBe(500)
+    const body = await response.json()
+    expect(body.error).toBe('Bulk recipe generation failed')
+    expect(body.cause).toBe('OpenAI API timeout')
+  })
+
+  it('returns 500 when image generation fails for a recipe', async () => {
+    process.env.CRON_SECRET = CRON_SECRET
+    process.env.BLOB_READ_WRITE_TOKEN = 'test-blob-token'
+    process.env.OPENAI_API_KEY = 'test-openai-key'
+
+    const error = new Error('Image generation timeout')
+    vi.mocked(generateAndOptimizeRecipeImage).mockRejectedValue(error)
+
+    const request = new Request('http://localhost:3000/api/cron/generate-recipes', {
+      headers: { authorization: `Bearer ${CRON_SECRET}` },
+    })
+    const response = await GET(request)
+
+    expect(response.status).toBe(500)
+    const body = await response.json()
+    expect(body.error).toBe('Image generation failed')
+    expect(body.mealType).toBe('breakfast')
+    expect(body.variant).toBe('default')
+    expect(body.cause).toBe('Image generation timeout')
+  })
+
+  it('returns 500 when recipe upload fails', async () => {
+    process.env.CRON_SECRET = CRON_SECRET
+    process.env.BLOB_READ_WRITE_TOKEN = 'test-blob-token'
+    process.env.OPENAI_API_KEY = 'test-openai-key'
+
+    const error = new Error('Blob storage unavailable')
+    vi.mocked(uploadRecipes).mockRejectedValue(error)
+
+    const request = new Request('http://localhost:3000/api/cron/generate-recipes', {
+      headers: { authorization: `Bearer ${CRON_SECRET}` },
+    })
+    const response = await GET(request)
+
+    expect(response.status).toBe(500)
+    const body = await response.json()
+    expect(body.error).toBe('Upload failed')
+    expect(body.cause).toBe('Blob storage unavailable')
+  })
+
+  it('generates images for all 12 recipe variants', async () => {
+    process.env.CRON_SECRET = CRON_SECRET
+    process.env.BLOB_READ_WRITE_TOKEN = 'test-blob-token'
+    process.env.OPENAI_API_KEY = 'test-openai-key'
+
+    const request = new Request('http://localhost:3000/api/cron/generate-recipes', {
+      headers: { authorization: `Bearer ${CRON_SECRET}` },
+    })
+    const response = await GET(request)
+
+    expect(response.status).toBe(200)
+    // 12 calls: 4 meals × 3 variants
+    expect(generateAndOptimizeRecipeImage).toHaveBeenCalledTimes(12)
+    expect(uploadImage).toHaveBeenCalledTimes(12)
+  })
+
+  it('uploads recipes with correct structure', async () => {
+    process.env.CRON_SECRET = CRON_SECRET
+    process.env.BLOB_READ_WRITE_TOKEN = 'test-blob-token'
+    process.env.OPENAI_API_KEY = 'test-openai-key'
+
+    const request = new Request('http://localhost:3000/api/cron/generate-recipes', {
+      headers: { authorization: `Bearer ${CRON_SECRET}` },
+    })
+    const response = await GET(request)
+
+    expect(response.status).toBe(200)
+    expect(uploadRecipes).toHaveBeenCalledOnce()
+
+    const uploadCall = vi.mocked(uploadRecipes).mock.calls[0][0]
+    expect(uploadCall).toMatchObject({
+      date: '2025-02-08',
+      recipes: expect.objectContaining({
+        breakfast: expect.any(Object),
+        lunch: expect.any(Object),
+        dinner: expect.any(Object),
+        snack: expect.any(Object),
+      }),
+    })
+
+    // Verify each meal has all variants
+    expect(uploadCall.recipes.breakfast).toHaveProperty('default')
+    expect(uploadCall.recipes.breakfast).toHaveProperty('vegetarian')
+    expect(uploadCall.recipes.breakfast).toHaveProperty('vegan')
+  })
+
+  it('includes image URLs in uploaded recipes', async () => {
+    process.env.CRON_SECRET = CRON_SECRET
+    process.env.BLOB_READ_WRITE_TOKEN = 'test-blob-token'
+    process.env.OPENAI_API_KEY = 'test-openai-key'
+
+    vi.mocked(uploadImage).mockResolvedValue('https://blob.example/test-image.webp')
+
+    const request = new Request('http://localhost:3000/api/cron/generate-recipes', {
+      headers: { authorization: `Bearer ${CRON_SECRET}` },
+    })
+    const response = await GET(request)
+
+    expect(response.status).toBe(200)
+    expect(uploadRecipes).toHaveBeenCalledOnce()
+
+    const uploadCall = vi.mocked(uploadRecipes).mock.calls[0][0]
+    expect(uploadCall.recipes.breakfast.default.image_url).toBe(
+      'https://blob.example/test-image.webp'
+    )
+  })
+
+  it('handles non-Error exceptions in bulk generation', async () => {
+    process.env.CRON_SECRET = CRON_SECRET
+    process.env.BLOB_READ_WRITE_TOKEN = 'test-blob-token'
+    process.env.OPENAI_API_KEY = 'test-openai-key'
+
+    vi.mocked(generateAllRecipes).mockRejectedValue('String error')
+
+    const request = new Request('http://localhost:3000/api/cron/generate-recipes', {
+      headers: { authorization: `Bearer ${CRON_SECRET}` },
+    })
+    const response = await GET(request)
+
+    expect(response.status).toBe(500)
+    const body = await response.json()
+    expect(body.error).toBe('Bulk recipe generation failed')
+    expect(body.cause).toBe('String error')
+  })
+
+  it('handles non-Error exceptions in image generation', async () => {
+    process.env.CRON_SECRET = CRON_SECRET
+    process.env.BLOB_READ_WRITE_TOKEN = 'test-blob-token'
+    process.env.OPENAI_API_KEY = 'test-openai-key'
+
+    vi.mocked(generateAndOptimizeRecipeImage).mockRejectedValue('Image service down')
+
+    const request = new Request('http://localhost:3000/api/cron/generate-recipes', {
+      headers: { authorization: `Bearer ${CRON_SECRET}` },
+    })
+    const response = await GET(request)
+
+    expect(response.status).toBe(500)
+    const body = await response.json()
+    expect(body.error).toBe('Image generation failed')
+    expect(body.cause).toBe('Image service down')
+  })
+
+  it('does not call revalidatePath on failure', async () => {
+    process.env.CRON_SECRET = CRON_SECRET
+    process.env.BLOB_READ_WRITE_TOKEN = 'test-blob-token'
+    process.env.OPENAI_API_KEY = 'test-openai-key'
+    vi.mocked(revalidatePath).mockClear()
+
+    vi.mocked(generateAllRecipes).mockRejectedValue(new Error('Generation failed'))
+
+    const request = new Request('http://localhost:3000/api/cron/generate-recipes', {
+      headers: { authorization: `Bearer ${CRON_SECRET}` },
+    })
+    const response = await GET(request)
+
+    expect(response.status).toBe(500)
+    expect(revalidatePath).not.toHaveBeenCalled()
   })
 })
