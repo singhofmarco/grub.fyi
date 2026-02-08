@@ -1,7 +1,26 @@
+import { Suspense } from 'react'
 import { getRecipesForToday } from '@/lib/blob'
 import { RecipePage } from '@/components/recipe-page'
 
 export const revalidate = 86400
+
+function RecipePageFallback() {
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+      <div className="mb-6 h-9 animate-pulse rounded-md bg-muted/50" />
+      <div className="border-b border-border py-3">
+        <div className="flex gap-1">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="h-9 w-20 animate-pulse rounded bg-muted/50" />
+          ))}
+        </div>
+      </div>
+      <div className="pt-6">
+        <div className="h-64 animate-pulse rounded-lg bg-muted/50" />
+      </div>
+    </div>
+  )
+}
 
 export default async function Home() {
   const payload = await getRecipesForToday()
@@ -15,5 +34,9 @@ export default async function Home() {
       </div>
     )
   }
-  return <RecipePage payload={payload} />
+  return (
+    <Suspense fallback={<RecipePageFallback />}>
+      <RecipePage payload={payload} />
+    </Suspense>
+  )
 }
