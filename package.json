@@ -25,10 +25,12 @@
     "@vercel/blob": "^2.2.0",
     "ai": "^6.0.77",
     "framer-motion": "^12.33.0",
+    "lucide-react": "^0.563.0",
     "next": "16.1.6",
     "react": "19.2.4",
     "react-aria-components": "^1.15.1",
     "react-dom": "19.2.4",
+    "resend": "^6.9.1",
     "sharp": "^0.34.5",
     "zod": "^4.3.6"
   },

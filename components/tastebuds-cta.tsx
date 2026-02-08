@@ -1,6 +1,8 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { Bot, Zap, Target, Globe } from 'lucide-react'
+import { EmailSignupForm } from './email-signup-form'
 import { TASTEBUDS_URL } from '@/lib/constants'
 
 export function TastebudsCta() {
@@ -38,56 +40,39 @@ export function TastebudsCta() {
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2, duration: 0.4 }}
-              className="mb-4 text-4xl"
+              className="mb-6 flex justify-center"
             >
-              🤖
+              <div className="rounded-2xl bg-primary/10 p-4">
+                <Bot className="h-8 w-8 text-primary sm:h-10 sm:w-10" />
+              </div>
             </motion.div>
 
             <h2 className="mb-3 font-serif text-2xl font-semibold text-foreground sm:text-3xl">
               Want more control over your recipes?
             </h2>
 
-            <p className="mb-6 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p className="mb-8 text-sm leading-relaxed text-muted-foreground sm:text-base">
               <span className="font-medium text-foreground">Tastebuds AI</span> lets you generate
               any recipe you can imagine. Customize ingredients, dietary preferences, cooking time,
               and more. Launch date:{' '}
               <span className="font-semibold text-primary">February 16, 2026</span>
             </p>
 
-            <motion.a
-              href={TASTEBUDS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-shadow hover:shadow-xl hover:shadow-primary/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-            >
-              <span>Get Early Access</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                className="h-5 w-5"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M5 10a.75.75 0 01.75-.75h6.638L10.23 7.29a.75.75 0 111.04-1.08l3.5 3.25a.75.75 0 010 1.08l-3.5 3.25a.75.75 0 11-1.04-1.08l2.158-1.96H5.75A.75.75 0 015 10z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </motion.a>
+            <div className="mx-auto max-w-md">
+              <EmailSignupForm />
+            </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
-              <div className="flex items-center gap-1.5">
-                <span className="text-base">⚡</span>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs text-muted-foreground">
+              <div className="flex items-center gap-2">
+                <Zap className="h-4 w-4 text-primary" />
                 <span>Instant generation</span>
               </div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-base">🎯</span>
+              <div className="flex items-center gap-2">
+                <Target className="h-4 w-4 text-primary" />
                 <span>Fully customizable</span>
               </div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-base">🌍</span>
+              <div className="flex items-center gap-2">
+                <Globe className="h-4 w-4 text-primary" />
                 <span>Any cuisine</span>
               </div>
             </div>
