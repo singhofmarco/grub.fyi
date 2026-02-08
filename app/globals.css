@@ -124,34 +124,3 @@ body {
   color: var(--color-foreground);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
-
-/* Recipe page: tab underline indicator with transition */
-.recipe-tab[data-selected]::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background-color: var(--color-primary);
-  border-radius: 2px 2px 0 0;
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-}
-
-/* Recipe tab panel: enter animation when switching tabs/variants */
-.animate-recipe-tab:not([data-inert]) {
-  animation: recipe-tab-in 0.25s ease-out;
-}
-
-@keyframes recipe-tab-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
