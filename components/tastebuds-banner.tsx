@@ -1,42 +1,42 @@
-"use client";
+'use client'
 
-import { useState, useEffect } from "react";
-import { Button } from "react-aria-components";
+import { useState, useEffect } from 'react'
+import { Button } from 'react-aria-components'
 
-const TASTEBUDS_URL = "https://tastebudsai.com";
-const STORAGE_KEY = "grub-tastebuds-banner-dismissed";
-const DISMISS_DAYS = 7;
+const TASTEBUDS_URL = 'https://tastebudsai.com'
+const STORAGE_KEY = 'grub-tastebuds-banner-dismissed'
+const DISMISS_DAYS = 7
 
 function wasDismissedRecently(): boolean {
-  if (typeof window === "undefined") return false;
+  if (typeof window === 'undefined') return false
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return false;
-    const timestamp = Number(raw);
-    if (Number.isNaN(timestamp)) return false;
-    const days = (Date.now() - timestamp) / (86400 * 1000);
-    return days < DISMISS_DAYS;
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return false
+    const timestamp = Number(raw)
+    if (Number.isNaN(timestamp)) return false
+    const days = (Date.now() - timestamp) / (86400 * 1000)
+    return days < DISMISS_DAYS
   } catch {
-    return false;
+    return false
   }
 }
 
 function dismissBanner() {
   try {
-    localStorage.setItem(STORAGE_KEY, String(Date.now()));
+    localStorage.setItem(STORAGE_KEY, String(Date.now()))
   } catch {
     // ignore
   }
 }
 
 export function TastebudsBanner() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    setVisible(!wasDismissedRecently());
-  }, []);
+    setVisible(!wasDismissedRecently())
+  }, [])
 
-  if (!visible) return null;
+  if (!visible) return null
 
   return (
     <div
@@ -45,7 +45,7 @@ export function TastebudsBanner() {
       aria-label="Tastebuds AI announcement"
     >
       <span>
-        Love these recipes?{" "}
+        Love these recipes?{' '}
         <a
           href={TASTEBUDS_URL}
           target="_blank"
@@ -53,13 +53,13 @@ export function TastebudsBanner() {
           className="font-medium underline underline-offset-2 hover:opacity-90"
         >
           Tastebuds AI
-        </a>{" "}
+        </a>{' '}
         lets you generate any recipe — launching Feb 16.
-      </span>{" "}
+      </span>{' '}
       <Button
         onPress={() => {
-          dismissBanner();
-          setVisible(false);
+          dismissBanner()
+          setVisible(false)
         }}
         aria-label="Dismiss banner"
         className="ml-2 inline align-baseline rounded p-1 font-medium underline underline-offset-2 hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -67,5 +67,5 @@ export function TastebudsBanner() {
         Dismiss
       </Button>
     </div>
-  );
+  )
 }

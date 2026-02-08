@@ -1,0 +1,23 @@
+# Dependencies and build
+node_modules
+.pnp
+.pnp.*
+.next
+out
+build
+.vercel
+
+# Lock files and generated
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lockb
+*.tsbuildinfo
+next-env.d.ts
+
+# Misc
+.DS_Store
+*.min.js
+*.min.css
+coverage
+public

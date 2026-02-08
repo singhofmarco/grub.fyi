@@ -1,6 +1,6 @@
 ---
 name: grub.fyi Recipe App
-overview: "Plan for building grub.fyi: a single-page, statically generated Next.js app that displays daily AI-generated recipes (breakfast, lunch, dinner, snack) with vegetarian/vegan variants, cookbook-inspired styling with your semantic tokens, and non-intrusive Tastebuds AI funnel elements."
+overview: 'Plan for building grub.fyi: a single-page, statically generated Next.js app that displays daily AI-generated recipes (breakfast, lunch, dinner, snack) with vegetarian/vegan variants, cookbook-inspired styling with your semantic tokens, and non-intrusive Tastebuds AI funnel elements.'
 todos: []
 isProject: false
 ---
@@ -127,35 +127,34 @@ type Recipe = {
 **Example image generation** (conceptual):
 
 ```typescript
-import { openai } from "@ai-sdk/openai";
-import { experimental_generateImage as generateImage } from "ai";
-import { put } from "@vercel/blob";
-import sharp from "sharp";
+import { openai } from '@ai-sdk/openai'
+import { experimental_generateImage as generateImage } from 'ai'
+import { put } from '@vercel/blob'
+import sharp from 'sharp'
 
 // Generate image
 const { image } = await generateImage({
-  model: openai.image("gpt-image-1.5"), // or whatever the model string is
+  model: openai.image('gpt-image-1.5'), // or whatever the model string is
   prompt: `Professional food photography of ${recipe.title}, appetizing, natural lighting`,
-  size: "1024x1024",
-});
+  size: '1024x1024',
+})
 
 // Download image
-const imageBuffer = await fetch(image.url).then((r) => r.arrayBuffer());
+const imageBuffer = await fetch(image.url).then((r) => r.arrayBuffer())
 
 // Optimize with Sharp
 const optimizedBuffer = await sharp(Buffer.from(imageBuffer))
-  .resize(800, 600, { fit: "cover" })
+  .resize(800, 600, { fit: 'cover' })
   .webp({ quality: 75 })
-  .toBuffer();
+  .toBuffer()
 
 // Upload to Blob
-const { url } = await put(
-  `images/${date}/${mealType}-${variant}.webp`,
-  optimizedBuffer,
-  { access: "public", addRandomSuffix: false },
-);
+const { url } = await put(`images/${date}/${mealType}-${variant}.webp`, optimizedBuffer, {
+  access: 'public',
+  addRandomSuffix: false,
+})
 
-recipe.image_url = url;
+recipe.image_url = url
 ```
 
 ---
@@ -171,20 +170,20 @@ recipe.image_url = url;
 **Example data fetching**:
 
 ```typescript
-import { list } from "@vercel/blob";
+import { list } from '@vercel/blob'
 
 async function getRecipesForToday() {
-  const today = new Date().toISOString().split("T")[0]; // 'YYYY-MM-DD'
-  const blobUrl = `https://[your-blob-store].public.blob.vercel-storage.com/recipes-${today}.json`;
+  const today = new Date().toISOString().split('T')[0] // 'YYYY-MM-DD'
+  const blobUrl = `https://[your-blob-store].public.blob.vercel-storage.com/recipes-${today}.json`
 
   try {
     const response = await fetch(blobUrl, {
       next: { revalidate: 86400 }, // Cache for 24 hours
-    });
-    if (!response.ok) return null;
-    return await response.json();
+    })
+    if (!response.ok) return null
+    return await response.json()
   } catch {
-    return null;
+    return null
   }
 }
 ```
