@@ -30,7 +30,7 @@ export function RecipeCard({
   const scale = portions / basePortions
   const ingredients = baseIngredients.map((ing) => ({
     ...ing,
-    quantity: ((q) => (Number.isNaN(q) ? ing.quantity : String((q * scale).toFixed(2))))(
+    quantity: ((q) => (Number.isNaN(q) ? ing.quantity : String(q * scale)))(
       parseFloat(ing.quantity)
     ),
   }))
