@@ -70,23 +70,6 @@ describe('GET /api/cron/generate-recipes', () => {
     expect(body).toEqual({ error: 'Unauthorized' })
   })
 
-  it('returns 500 when required env vars are missing', async () => {
-    process.env.CRON_SECRET = CRON_SECRET
-    delete process.env.BLOB_READ_WRITE_TOKEN
-    delete process.env.OPENAI_API_KEY
-
-    const request = new Request('http://localhost:3000/api/cron/generate-recipes', {
-      headers: { authorization: `Bearer ${CRON_SECRET}` },
-    })
-    const response = await GET(request)
-    expect(response.status).toBe(500)
-    const body = await response.json()
-    expect(body.error).toBe('Server misconfiguration')
-    expect(body.missingEnv).toEqual(
-      expect.arrayContaining(['BLOB_READ_WRITE_TOKEN', 'OPENAI_API_KEY'])
-    )
-  })
-
   it('returns 200 with correct Authorization and mocks', async () => {
     process.env.CRON_SECRET = CRON_SECRET
     process.env.BLOB_READ_WRITE_TOKEN = 'test-blob-token'

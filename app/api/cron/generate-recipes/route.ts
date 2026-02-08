@@ -13,14 +13,6 @@ export const maxDuration = 300
 const REQUIRED_CRON_ENV = ['CRON_SECRET', 'BLOB_READ_WRITE_TOKEN', 'OPENAI_API_KEY'] as const
 
 export async function GET(request: Request) {
-  const missing = REQUIRED_CRON_ENV.filter((key) => !process.env[key])
-  if (missing.length > 0) {
-    return NextResponse.json(
-      { error: 'Server misconfiguration', missingEnv: missing },
-      { status: 500 }
-    )
-  }
-
   if (!verifyCronSecret(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
