@@ -22,15 +22,15 @@ export function RecipeCard({
 }: RecipeCardProps) {
   const baseIngredients = units === 'us' ? recipe.ingredients_us : recipe.ingredients_metric
   const basePortions = recipe.portions
-  const [portionScale, setPortionScale] = useState(1)
+  const [portions, setPortions] = useState(4)
   const [isScreenLocked, setIsScreenLocked] = useState(false)
   const [wakeLock, setWakeLock] = useState<WakeLockSentinel | null>(null)
 
-  // Scale ingredients based on portion multiplier
-  const scaledPortions = Math.round(basePortions * portionScale)
+  // Calculate scale factor based on desired portions vs base portions
+  const scale = portions / basePortions
   const ingredients = baseIngredients.map((ing) => ({
     ...ing,
-    quantity: ((q) => (Number.isNaN(q) ? ing.quantity : String(q * portionScale)))(
+    quantity: ((q) => (Number.isNaN(q) ? ing.quantity : String((q * scale).toFixed(2))))(
       parseFloat(ing.quantity)
     ),
   }))
@@ -169,17 +169,19 @@ export function RecipeCard({
               Ingredients
             </h2>
 
-            {/* Portion Scale Control */}
+            {/* Portions Control */}
             <NumberField
-              value={portionScale}
-              onChange={setPortionScale}
-              minValue={0.5}
-              maxValue={10}
-              step={0.5}
-              formatOptions={{ minimumFractionDigits: 0, maximumFractionDigits: 1 }}
+              value={portions}
+              onChange={setPortions}
+              minValue={1}
+              maxValue={20}
+              step={1}
+              formatOptions={{ minimumFractionDigits: 0, maximumFractionDigits: 0 }}
               className="flex items-center gap-2"
             >
-              <Label className="text-xs font-medium text-muted-foreground sm:text-sm">Scale</Label>
+              <Label className="text-xs font-medium text-muted-foreground sm:text-sm">
+                Portions
+              </Label>
               <Group className="relative inline-flex items-center overflow-hidden rounded-lg border border-border-subtle bg-background shadow-sm">
                 <Button
                   slot="decrement"
@@ -219,21 +221,8 @@ export function RecipeCard({
           </div>
 
           <AnimatePresence mode="wait">
-            <motion.div
-              key={portionScale}
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 4 }}
-              transition={{ duration: 0.2 }}
-              className="text-xs text-muted-foreground sm:text-sm"
-            >
-              Yields {scaledPortions} {scaledPortions === 1 ? 'portion' : 'portions'}
-            </motion.div>
-          </AnimatePresence>
-
-          <AnimatePresence mode="wait">
             <motion.ul
-              key={`${portionScale}-${units}`}
+              key={`${portions}-${units}`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}

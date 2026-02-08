@@ -81,6 +81,10 @@ DIETARY REQUIREMENTS:
 - Vegetarian: No meat, poultry, or fish. Eggs and dairy are allowed.
 - Vegan: No meat, poultry, fish, eggs, dairy, or honey.
 
+PORTION REQUIREMENTS:
+- ALL recipes must be designed for exactly 4 portions (4 servings)
+- Set portions to 4 for every recipe
+
 GENERAL REQUIREMENTS:
 - Provide both US measurements (cups, tbsp, tsp, oz) and metric (g, ml) for all ingredients
 - Keep recipes practical and easy to follow
