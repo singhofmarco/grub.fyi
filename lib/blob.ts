@@ -17,7 +17,7 @@ export async function getRecipesForDate(dateKey: string): Promise<RecipesPayload
     const { blobs } = await list({ prefix })
     const blob = blobs.find((b) => b.pathname === `${prefix}.json`)
     if (!blob?.url) return null
-    const response = await fetch(blob.url, { next: { revalidate: 86400 } })
+    const response = await fetch(blob.url)
     if (!response.ok) return null
     return (await response.json()) as RecipesPayload
   } catch {
