@@ -65,12 +65,12 @@ export async function POST(request: NextRequest) {
     const { email } = result.data
 
     // Check if required environment variables are set
-    if (!process.env.RESEND_API_KEY) {
+    if (!process.env.RESEND_API_KEY && process.env.VERCEL_ENV === 'production') {
       console.error('RESEND_API_KEY is not configured')
       return NextResponse.json({ error: 'Email service is not configured' }, { status: 500 })
     }
 
-    if (!process.env.RESEND_SEGMENT_ID) {
+    if (!process.env.RESEND_SEGMENT_ID && process.env.VERCEL_ENV === 'production') {
       console.error('RESEND_SEGMENT_ID is not configured')
       return NextResponse.json({ error: 'Audience configuration is missing' }, { status: 500 })
     }
@@ -78,7 +78,7 @@ export async function POST(request: NextRequest) {
     // Add contact to Resend audience
     const response = await resend.contacts.create({
       email,
-      segments: [{ id: process.env.RESEND_SEGMENT_ID }],
+      segments: [{ id: process.env.RESEND_SEGMENT_ID || '' }],
     })
 
     if (response.error) {
