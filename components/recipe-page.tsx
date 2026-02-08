@@ -100,24 +100,20 @@ export function RecipePage({ payload }: RecipePageProps) {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      <div className="mb-6 flex flex-wrap items-center gap-3">
-        <span id="variant-label" className="text-sm text-muted-foreground">
-          Recipe type:
+      <div className="mb-6 flex flex-wrap items-center gap-2">
+        <span id="variant-label" className="sr-only">
+          Recipe type
         </span>
-        <div
-          className="flex rounded-md border border-border p-0.5"
-          role="group"
-          aria-labelledby="variant-label"
-        >
+        <div className="flex flex-wrap gap-2" role="group" aria-labelledby="variant-label">
           {VARIANTS.map((v) => (
             <button
               key={v}
               type="button"
               onClick={() => handleVariantChange(v)}
-              className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
+              className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-all duration-200 ${
                 variant === v
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-foreground hover:bg-btn-quiet-hover'
+                  ? 'border-border bg-primary text-primary-foreground shadow-sm'
+                  : 'border-border-subtle bg-[var(--color-btn-secondary-bg)] text-[var(--color-btn-secondary-foreground)] hover:border-border hover:bg-[var(--color-btn-secondary-hover)]'
               }`}
             >
               {VARIANT_LABELS[v]}
@@ -131,19 +127,19 @@ export function RecipePage({ payload }: RecipePageProps) {
         className="w-full"
         aria-label="Meal type"
       >
-        <TabList className="flex gap-1 border-b border-border">
+        <TabList className="recipe-tab-list flex gap-1 border-b border-border-subtle">
           {MEAL_TYPES.map((mealType) => (
             <Tab
               key={mealType}
               id={mealType}
-              className="cursor-pointer border-b-2 border-transparent px-4 py-3 text-sm font-medium text-muted-foreground outline-none hover:text-foreground data-[selected]:border-primary data-[selected]:text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="recipe-tab relative cursor-pointer px-4 py-3 text-sm font-medium text-muted-foreground outline-none transition-colors duration-200 hover:text-foreground data-[selected]:text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               {MEAL_LABELS[mealType]}
             </Tab>
           ))}
         </TabList>
         {MEAL_TYPES.map((mealType) => (
-          <TabPanel key={mealType} id={mealType} className="pt-6">
+          <TabPanel key={mealType} id={mealType} className="animate-recipe-tab pt-6">
             <RecipeCard
               recipe={payload.recipes[mealType][variant]}
               units={units}
