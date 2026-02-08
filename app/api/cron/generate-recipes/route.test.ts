@@ -25,7 +25,12 @@ vi.mock('@/lib/ai/generate-recipe-image', () => ({
   generateAndOptimizeRecipeImage: vi.fn(),
 }))
 
+vi.mock('next/cache', () => ({
+  revalidatePath: vi.fn(),
+}))
+
 import { recipesExistForDate, uploadRecipes, uploadImage } from '@/lib/blob'
+import { revalidatePath } from 'next/cache'
 import { generateRecipe } from '@/lib/ai/generate-recipe'
 import { generateAndOptimizeRecipeImage } from '@/lib/ai/generate-recipe-image'
 
@@ -102,5 +107,22 @@ describe('GET /api/cron/generate-recipes', () => {
     expect(generateAndOptimizeRecipeImage).toHaveBeenCalled()
     expect(uploadImage).toHaveBeenCalled()
     expect(uploadRecipes).toHaveBeenCalled()
+    expect(revalidatePath).toHaveBeenCalledWith('/')
+  })
+
+  it('calls revalidatePath after successful upload', async () => {
+    process.env.CRON_SECRET = CRON_SECRET
+    process.env.BLOB_READ_WRITE_TOKEN = 'test-blob-token'
+    process.env.OPENAI_API_KEY = 'test-openai-key'
+    vi.mocked(revalidatePath).mockClear()
+
+    const request = new Request('http://localhost:3000/api/cron/generate-recipes', {
+      headers: { authorization: `Bearer ${CRON_SECRET}` },
+    })
+    const response = await GET(request)
+
+    expect(response.status).toBe(200)
+    expect(revalidatePath).toHaveBeenCalledTimes(1)
+    expect(revalidatePath).toHaveBeenCalledWith('/')
   })
 })
