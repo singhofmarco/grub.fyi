@@ -20,7 +20,7 @@ function setTheme(theme: 'light' | 'dark') {
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-10 border-b border-border bg-elevated/95 backdrop-blur supports-[backdrop-filter]:bg-elevated/80">
+    <header className="sticky top-0 z-10 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
       <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="font-serif text-xl font-medium text-foreground no-underline">
           grub.fyi

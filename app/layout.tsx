@@ -34,13 +34,15 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${lora.variable} ${robotoMono.variable}`}
+    >
       <head>
         <ThemeScript />
       </head>
-      <body
-        className={`${inter.variable} ${lora.variable} ${robotoMono.variable} antialiased min-h-screen flex flex-col bg-background text-foreground`}
-      >
+      <body className={`antialiased min-h-screen flex flex-col bg-background text-foreground`}>
         <Header />
         <TastebudsBanner />
         <main className="flex-1">{children}</main>
