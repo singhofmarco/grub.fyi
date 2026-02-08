@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Kapakana,
+  Lavishly_Yours,
+  Monsieur_La_Doulaise,
+  Parisienne,
+  Quicksand,
+} from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const lavishly = Parisienne({
+  variable: "--font-lavishly",
   subsets: ["latin"],
+  weight: "400",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const quicksand = Quicksand({
+  variable: "--font-quicksand-sans",
   subsets: ["latin"],
 });
 
@@ -25,9 +32,16 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${lavishly.variable} ${quicksand.variable} antialiased bg-pink-50`}
       >
-        {children}
+        <div className="relative overflow-hidden">
+          {children}
+          <div className="absolute top-0 right-0 w-60 h-60 bg-gradient-to-r from-black/70 via-blue-300 to-blue-200 via-1% to-70%0% -rotate-45 translate-x-30 -translate-y-30 flex items-center">
+            <div className="rotate-90 ml-1 font-sans font-medium text-2xl text-white">
+              grub.fyi
+            </div>
+          </div>
+        </div>
       </body>
     </html>
   );
