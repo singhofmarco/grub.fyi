@@ -1,8 +1,8 @@
-import { list, put } from "@vercel/blob";
-import type { RecipesPayload } from "./types";
+import { list, put } from '@vercel/blob'
+import type { RecipesPayload } from './types'
 
 export function getDateKey(date: Date = new Date()): string {
-  return date.toISOString().split("T")[0]!;
+  return date.toISOString().split('T')[0]!
 }
 
 /**
@@ -10,20 +10,18 @@ export function getDateKey(date: Date = new Date()): string {
  * Uses list() to find the recipes-YYYY-MM-DD.json blob and fetches its URL.
  * Returns null if BLOB_READ_WRITE_TOKEN is missing (e.g. at build time) or on error.
  */
-export async function getRecipesForDate(
-  dateKey: string
-): Promise<RecipesPayload | null> {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return null;
+export async function getRecipesForDate(dateKey: string): Promise<RecipesPayload | null> {
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return null
   try {
-    const prefix = `recipes-${dateKey}`;
-    const { blobs } = await list({ prefix });
-    const blob = blobs.find((b) => b.pathname === `${prefix}.json`);
-    if (!blob?.url) return null;
-    const response = await fetch(blob.url, { next: { revalidate: 86400 } });
-    if (!response.ok) return null;
-    return (await response.json()) as RecipesPayload;
+    const prefix = `recipes-${dateKey}`
+    const { blobs } = await list({ prefix })
+    const blob = blobs.find((b) => b.pathname === `${prefix}.json`)
+    if (!blob?.url) return null
+    const response = await fetch(blob.url, { next: { revalidate: 86400 } })
+    if (!response.ok) return null
+    return (await response.json()) as RecipesPayload
   } catch {
-    return null;
+    return null
   }
 }
 
@@ -31,33 +29,31 @@ export async function getRecipesForDate(
  * Fetches today's recipes, or yesterday's as fallback if today's don't exist yet.
  */
 export async function getRecipesForToday(): Promise<RecipesPayload | null> {
-  const today = getDateKey();
-  const data = await getRecipesForDate(today);
-  if (data) return data;
-  const yesterday = getDateKey(new Date(Date.now() - 86400 * 1000));
-  return getRecipesForDate(yesterday);
+  const today = getDateKey()
+  const data = await getRecipesForDate(today)
+  if (data) return data
+  const yesterday = getDateKey(new Date(Date.now() - 86400 * 1000))
+  return getRecipesForDate(yesterday)
 }
 
 /**
  * Checks whether recipes for the given date already exist in Blob (idempotent cron).
  */
 export async function recipesExistForDate(dateKey: string): Promise<boolean> {
-  const prefix = `recipes-${dateKey}`;
-  const { blobs } = await list({ prefix });
-  return blobs.some((b) => b.pathname === `${prefix}.json`);
+  const prefix = `recipes-${dateKey}`
+  const { blobs } = await list({ prefix })
+  return blobs.some((b) => b.pathname === `${prefix}.json`)
 }
 
 /**
  * Uploads the full recipes payload as recipes-YYYY-MM-DD.json.
  */
-export async function uploadRecipes(
-  payload: RecipesPayload
-): Promise<{ url: string }> {
+export async function uploadRecipes(payload: RecipesPayload): Promise<{ url: string }> {
   const blob = await put(`recipes-${payload.date}.json`, JSON.stringify(payload), {
-    access: "public",
+    access: 'public',
     addRandomSuffix: false,
-  });
-  return { url: blob.url };
+  })
+  return { url: blob.url }
 }
 
 /**
@@ -69,10 +65,10 @@ export async function uploadImage(
   variant: string,
   buffer: Buffer
 ): Promise<string> {
-  const pathname = `images/${dateKey}/${mealType}-${variant}.webp`;
+  const pathname = `images/${dateKey}/${mealType}-${variant}.webp`
   const blob = await put(pathname, buffer, {
-    access: "public",
+    access: 'public',
     addRandomSuffix: false,
-  });
-  return blob.url;
+  })
+  return blob.url
 }

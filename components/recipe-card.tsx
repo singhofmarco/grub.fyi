@@ -1,14 +1,14 @@
-"use client";
+'use client'
 
-import { Button } from "react-aria-components";
-import type { Recipe } from "@/lib/types";
+import { Button } from 'react-aria-components'
+import type { Recipe } from '@/lib/types'
 
 interface RecipeCardProps {
-  recipe: Recipe;
-  units: "us" | "metric";
-  onUnitsChange: (units: "us" | "metric") => void;
-  onShare: () => void;
-  shareFeedback: boolean;
+  recipe: Recipe
+  units: 'us' | 'metric'
+  onUnitsChange: (units: 'us' | 'metric') => void
+  onShare: () => void
+  shareFeedback: boolean
 }
 
 export function RecipeCard({
@@ -18,8 +18,7 @@ export function RecipeCard({
   onShare,
   shareFeedback,
 }: RecipeCardProps) {
-  const ingredients =
-    units === "us" ? recipe.ingredients_us : recipe.ingredients_metric;
+  const ingredients = units === 'us' ? recipe.ingredients_us : recipe.ingredients_metric
   return (
     <article className="mx-auto max-w-3xl border-l-4 border-[var(--color-cookbook-spice)] pl-6">
       <h1 className="font-serif text-3xl font-medium text-foreground sm:text-4xl">
@@ -41,9 +40,7 @@ export function RecipeCard({
       )}
       <p className="mt-4 text-muted-foreground">{recipe.description}</p>
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <span className="text-sm text-muted-foreground">
-          Serves {recipe.portions}
-        </span>
+        <span className="text-sm text-muted-foreground">Serves {recipe.portions}</span>
         <div
           className="flex rounded-md border border-border p-0.5"
           role="group"
@@ -51,22 +48,22 @@ export function RecipeCard({
         >
           <button
             type="button"
-            onClick={() => onUnitsChange("us")}
+            onClick={() => onUnitsChange('us')}
             className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
-              units === "us"
-                ? "bg-primary text-primary-foreground"
-                : "text-foreground hover:bg-btn-quiet-hover"
+              units === 'us'
+                ? 'bg-primary text-primary-foreground'
+                : 'text-foreground hover:bg-btn-quiet-hover'
             }`}
           >
             US
           </button>
           <button
             type="button"
-            onClick={() => onUnitsChange("metric")}
+            onClick={() => onUnitsChange('metric')}
             className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
-              units === "metric"
-                ? "bg-primary text-primary-foreground"
-                : "text-foreground hover:bg-btn-quiet-hover"
+              units === 'metric'
+                ? 'bg-primary text-primary-foreground'
+                : 'text-foreground hover:bg-btn-quiet-hover'
             }`}
           >
             Metric
@@ -76,7 +73,7 @@ export function RecipeCard({
           onPress={onShare}
           className="rounded-md border border-border bg-btn-secondary-bg px-3 py-1.5 text-sm font-medium text-btn-secondary-foreground hover:bg-btn-secondary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          {shareFeedback ? "Copied!" : "Share"}
+          {shareFeedback ? 'Copied!' : 'Share'}
         </Button>
       </div>
       <section className="mt-8" aria-labelledby="ingredients-heading">
@@ -95,10 +92,7 @@ export function RecipeCard({
         <h2 id="steps-heading" className="text-lg font-medium text-foreground">
           Steps
         </h2>
-        <ol
-          role="list"
-          className="mt-2 list-decimal space-y-2 pl-5 text-foreground"
-        >
+        <ol role="list" className="mt-2 list-decimal space-y-2 pl-5 text-foreground">
           {recipe.steps.map((step, i) => (
             <li key={i} className="pl-1">
               {step}
@@ -107,5 +101,5 @@ export function RecipeCard({
         </ol>
       </section>
     </article>
-  );
+  )
 }

@@ -1,36 +1,36 @@
-import type { Metadata } from "next";
-import { Inter, Lora, Roboto_Mono } from "next/font/google";
-import "./globals.css";
-import { ThemeScript } from "@/components/theme-script";
-import { Header } from "@/components/header";
-import { TastebudsBanner } from "@/components/tastebuds-banner";
-import { TastebudsCta } from "@/components/tastebuds-cta";
+import type { Metadata } from 'next'
+import { Inter, Lora, Roboto_Mono } from 'next/font/google'
+import './globals.css'
+import { ThemeScript } from '@/components/theme-script'
+import { Header } from '@/components/header'
+import { TastebudsBanner } from '@/components/tastebuds-banner'
+import { TastebudsCta } from '@/components/tastebuds-cta'
 
 const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
+  variable: '--font-inter',
+  subsets: ['latin'],
+})
 
 const lora = Lora({
-  variable: "--font-lora",
-  subsets: ["latin"],
-});
+  variable: '--font-lora',
+  subsets: ['latin'],
+})
 
 const robotoMono = Roboto_Mono({
-  variable: "--font-roboto-mono",
-  subsets: ["latin"],
-});
+  variable: '--font-roboto-mono',
+  subsets: ['latin'],
+})
 
 export const metadata: Metadata = {
-  title: "grub.fyi — Daily recipes",
+  title: 'grub.fyi — Daily recipes',
   description:
-    "AI-generated daily recipes for breakfast, lunch, dinner, and snack. Vegetarian and vegan options. From the makers of Tastebuds AI.",
-};
+    'AI-generated daily recipes for breakfast, lunch, dinner, and snack. Vegetarian and vegan options. From the makers of Tastebuds AI.',
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -46,5 +46,5 @@ export default function RootLayout({
         <TastebudsCta />
       </body>
     </html>
-  );
+  )
 }
