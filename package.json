@@ -24,6 +24,7 @@
     "@vercel/analytics": "^1.6.1",
     "@vercel/blob": "^2.2.0",
     "ai": "^6.0.77",
+    "framer-motion": "^12.33.0",
     "next": "16.1.6",
     "react": "19.2.4",
     "react-aria-components": "^1.15.1",
