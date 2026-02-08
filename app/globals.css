@@ -1,26 +1,109 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-roboto-mono);
+  --font-serif: var(--font-lora);
+
+  /* Primary = warm amber (like aged book spines) */
+  --color-primary: var(--color-amber-600);
+  --color-primary-foreground: #fffbeb;
+  --color-primary-muted: var(--color-amber-100);
+  --color-primary-muted-foreground: var(--color-amber-800);
+
+  /* Surfaces & text (cookbook-aligned) */
+  --color-background: var(--color-cookbook-paper);
+  --color-foreground: var(--color-cookbook-ink);
+  --color-muted: var(--color-cookbook-paper-edge);
+  --color-muted-foreground: #78716c;
+  --color-accent: var(--color-amber-50);
+  --color-accent-foreground: var(--color-amber-900);
+  --color-card: var(--color-cookbook-cream);
+  --color-card-foreground: var(--color-cookbook-ink);
+  --color-border: #d6cfc4;
+  --color-border-subtle: #e8e4dc;
+
+  /* Cookbook-inspired */
+  --color-cookbook-paper: #faf8f4;
+  --color-cookbook-paper-edge: #ebe7de;
+  --color-cookbook-ink: #292524;
+  --color-cookbook-cream: #fffefb;
+  --color-cookbook-spice: #b45309;
+  --color-cookbook-herb: #15803d;
+
+  /* Elevated */
+  --color-elevated: var(--color-cookbook-paper-edge);
+  --color-elevated-foreground: var(--color-cookbook-ink);
+
+  /* Icons */
+  --color-icon: #57534e;
+  --color-icon-hover: #44403c;
+
+  /* Buttons */
+  --color-btn-secondary-bg: var(--color-cookbook-paper-edge);
+  --color-btn-secondary-hover: #e0dcd4;
+  --color-btn-secondary-foreground: var(--color-cookbook-ink);
+  --color-btn-secondary-border: var(--color-border);
+  --color-btn-quiet-hover: var(--color-accent);
+  --color-btn-quiet-foreground: var(--color-cookbook-ink);
+  --color-btn-outline-border: var(--color-border);
+  --color-btn-outline-foreground: var(--color-cookbook-ink);
+  --color-btn-outline-hover: var(--color-cookbook-paper-edge);
+
+  /* Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    interpolate-size: allow-keywords;
+  }
+
+  .dark {
+    --color-cookbook-paper: #1c1a17;
+    --color-cookbook-paper-edge: #2a2724;
+    --color-cookbook-ink: #e7e4df;
+    --color-cookbook-cream: #292524;
+    --color-cookbook-spice: #b45309;
+
+    --color-primary: var(--color-amber-500);
+    --color-primary-foreground: #1c1917;
+    --color-primary-muted: rgba(251, 191, 36, 0.15);
+    --color-primary-muted-foreground: var(--color-amber-300);
+
+    --color-background: var(--color-cookbook-paper);
+    --color-foreground: var(--color-cookbook-ink);
+    --color-muted: var(--color-cookbook-paper-edge);
+    --color-muted-foreground: #a8a29e;
+    --color-accent: rgba(251, 191, 36, 0.15);
+    --color-accent-foreground: var(--color-amber-200);
+    --color-card: var(--color-cookbook-cream);
+    --color-card-foreground: var(--color-cookbook-ink);
+    --color-border: #44403c;
+    --color-border-subtle: #57534e;
+
+    --color-elevated: rgb(231 228 223 / 0.6);
+    --color-elevated-foreground: var(--color-cookbook-paper);
+
+    --color-icon: #a8a29e;
+    --color-icon-hover: #d6d3d1;
+
+    --color-btn-secondary-bg: #3f3f46;
+    --color-btn-secondary-hover: #52525b;
+    --color-btn-secondary-foreground: var(--color-cookbook-ink);
+    --color-btn-secondary-border: var(--color-border);
+    --color-btn-quiet-hover: rgb(255 255 255 / 0.08);
+    --color-btn-quiet-foreground: var(--color-cookbook-ink);
+    --color-btn-outline-border: #52525b;
+    --color-btn-outline-foreground: var(--color-cookbook-ink);
+    --color-btn-outline-hover: rgb(255 255 255 / 0.06);
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
