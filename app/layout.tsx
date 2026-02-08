@@ -5,6 +5,7 @@ import { ThemeScript } from '@/components/theme-script'
 import { Header } from '@/components/header'
 import { TastebudsBanner } from '@/components/tastebuds-banner'
 import { TastebudsCta } from '@/components/tastebuds-cta'
+import { Analytics } from '@vercel/analytics/react'
 
 const inter = Inter({
   variable: '--font-inter',
@@ -44,6 +45,7 @@ export default function RootLayout({
         <TastebudsBanner />
         <main className="flex-1">{children}</main>
         <TastebudsCta />
+        <Analytics />
       </body>
     </html>
   )
