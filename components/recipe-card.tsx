@@ -29,12 +29,12 @@ export function RecipeCard({
         <img
           src={recipe.image_url}
           alt={recipe.title}
-          className="mt-4 w-full aspect-[4/3] object-cover rounded-lg border border-border"
+          className="mt-4 w-full aspect-square object-cover rounded-lg border border-border"
           loading="lazy"
         />
       ) : (
         <div
-          className="mt-4 w-full aspect-[4/3] rounded-lg border border-border bg-muted"
+          className="mt-4 w-full aspect-square rounded-lg border border-border bg-muted"
           aria-hidden
         />
       )}
