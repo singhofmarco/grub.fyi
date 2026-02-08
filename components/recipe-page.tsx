@@ -195,7 +195,7 @@ export function RecipePage({ payload }: RecipePageProps) {
         className="w-full"
         aria-label="Meal type"
       >
-        <div className="px-4 sm:px-6 lg:mb-6 sticky top-14 z-20 bg-background/95 backdrop-blur-sm border-b border-border-subtle shadow-sm lg:relative lg:top-0 lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none lg:shadow-none">
+        <div className="px-4 sm:px-6 lg:mb-6 sticky top-14 z-20 bg-background/95 backdrop-blur-sm border-b border-border-subtle  shadow-sm lg:relative lg:top-0 lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none lg:shadow-none">
           <div className="relative ">
             <TabList className="relative flex gap-1 sm:gap-2 py-2 lg:py-0">
               {MEAL_TYPES.map((mealType) => (
@@ -248,7 +248,7 @@ export function RecipePage({ payload }: RecipePageProps) {
           <TabPanel
             key={mealType}
             id={mealType}
-            className="focus:outline-none sm:px-6 pt-4 lg:pt-0"
+            className="focus:outline-none sm:px-6 pt-4 lg:pt-0 lg:mb-6"
           >
             <AnimatePresence mode="wait">
               <motion.div
