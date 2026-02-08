@@ -57,13 +57,6 @@ export function RecipePage({ payload }: RecipePageProps) {
   )
 
   useEffect(() => {
-    if (variantFromUrl) setVariant(variantFromUrl)
-  }, [variantFromUrl])
-  useEffect(() => {
-    if (mealFromUrl) setSelectedMeal(mealFromUrl)
-  }, [mealFromUrl])
-
-  useEffect(() => {
     if (searchParams.get('meal') === null && searchParams.get('variant') === null) {
       const meal = getDefaultMealFromLocalTime()
       router.replace(`?meal=${meal}&variant=default`, { scroll: false })
