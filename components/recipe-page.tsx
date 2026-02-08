@@ -125,10 +125,10 @@ export function RecipePage({ payload }: RecipePageProps) {
   }, [selectedMeal])
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
+    <div className="mx-auto max-w-4xl">
       {/* Recipe Type Selector */}
-      <div className="mb-6 sm:mb-8">
-        <h2 className="mb-3 font-serif text-base text-foreground/80 sm:mb-4 sm:text-lg">
+      <div className="px-4 pt-4 pb-5 sm:px-6 sm:pt-6 sm:pb-6">
+        <h2 className="mb-3 font-serif text-base font-medium text-foreground/80 sm:mb-4 sm:text-lg">
           Choose Your Style
         </h2>
         <div
@@ -141,7 +141,7 @@ export function RecipePage({ payload }: RecipePageProps) {
               key={v}
               type="button"
               onClick={() => handleVariantChange(v)}
-              className="group relative overflow-hidden rounded-xl border px-4 py-2.5 text-left outline-none ring-offset-2 ring-offset-background transition-shadow focus-visible:ring-2 focus-visible:ring-primary sm:px-5 sm:py-3"
+              className="group relative overflow-hidden rounded-xl border px-4 py-3 text-left outline-none ring-offset-2 ring-offset-background transition-shadow focus-visible:ring-2 focus-visible:ring-primary sm:px-5 sm:py-3"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               transition={{ type: 'spring', stiffness: 400, damping: 25 }}
@@ -157,7 +157,7 @@ export function RecipePage({ payload }: RecipePageProps) {
               />
               <div className="relative z-10">
                 <div
-                  className={`font-serif text-sm font-medium transition-colors sm:text-base ${
+                  className={`font-serif text-base font-medium transition-colors sm:text-base ${
                     variant === v
                       ? 'text-primary-foreground'
                       : 'text-foreground group-hover:text-primary'
@@ -166,7 +166,7 @@ export function RecipePage({ payload }: RecipePageProps) {
                   {VARIANT_LABELS[v]}
                 </div>
                 <div
-                  className={`mt-0.5 text-xs transition-colors ${
+                  className={`mt-1 text-xs leading-snug transition-colors sm:text-xs ${
                     variant === v
                       ? 'text-primary-foreground/90'
                       : 'text-muted-foreground group-hover:text-foreground/70'
@@ -195,55 +195,61 @@ export function RecipePage({ payload }: RecipePageProps) {
         className="w-full"
         aria-label="Meal type"
       >
-        <div className="relative mb-4 sm:mb-6">
-          <TabList className="relative flex gap-1 sm:gap-2">
-            {MEAL_TYPES.map((mealType) => (
-              <Tab
-                key={mealType}
-                id={mealType}
-                ref={(el) => {
-                  tabRefs.current[mealType] = el
-                }}
-                className="relative z-10 flex-1 cursor-pointer rounded-t-lg px-3 py-2.5 text-center font-serif text-xs font-medium text-muted-foreground outline-none ring-offset-2 ring-offset-background transition-colors hover:text-foreground data-[selected]:text-foreground focus-visible:ring-2 focus-visible:ring-primary sm:flex-none sm:px-6 sm:py-3 sm:text-sm"
-              >
-                <span className="relative z-10">{MEAL_LABELS[mealType]}</span>
-              </Tab>
-            ))}
-          </TabList>
+        <div className="px-4 sm:px-6 lg:mb-6 sticky top-14 z-20 bg-background/95 backdrop-blur-sm border-b border-border-subtle shadow-sm lg:relative lg:top-0 lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none lg:shadow-none">
+          <div className="relative ">
+            <TabList className="relative flex gap-1 sm:gap-2 py-2 lg:py-0">
+              {MEAL_TYPES.map((mealType) => (
+                <Tab
+                  key={mealType}
+                  id={mealType}
+                  ref={(el) => {
+                    tabRefs.current[mealType] = el
+                  }}
+                  className="relative z-10 flex-1 cursor-pointer rounded-t-lg px-3 py-3 text-center font-serif text-sm font-medium text-muted-foreground outline-none ring-offset-2 ring-offset-background transition-colors hover:text-foreground data-[selected]:text-foreground focus-visible:ring-2 focus-visible:ring-primary sm:flex-none sm:px-6 sm:py-3 sm:text-sm"
+                >
+                  <span className="relative z-10">{MEAL_LABELS[mealType]}</span>
+                </Tab>
+              ))}
+            </TabList>
 
-          {/* Animated Tab Indicator */}
-          <motion.div
-            className="absolute bottom-0 h-0.5 rounded-full bg-primary shadow-[0_0_8px_rgba(217,119,6,0.3)]"
-            animate={{
-              left: indicatorStyle.left,
-              width: indicatorStyle.width,
-            }}
-            transition={{
-              type: 'spring',
-              stiffness: 380,
-              damping: 35,
-            }}
-          />
+            {/* Animated Tab Indicator */}
+            <motion.div
+              className="absolute bottom-0 h-0.5 rounded-full bg-primary shadow-[0_0_8px_rgba(217,119,6,0.3)]"
+              animate={{
+                left: indicatorStyle.left,
+                width: indicatorStyle.width,
+              }}
+              transition={{
+                type: 'spring',
+                stiffness: 380,
+                damping: 35,
+              }}
+            />
 
-          {/* Tab Background */}
-          <motion.div
-            className="absolute top-0 h-full rounded-t-lg bg-muted/40"
-            animate={{
-              left: indicatorStyle.left,
-              width: indicatorStyle.width,
-            }}
-            transition={{
-              type: 'spring',
-              stiffness: 380,
-              damping: 35,
-            }}
-          />
+            {/* Tab Background */}
+            <motion.div
+              className="absolute top-2 h-[calc(100%-8px)] rounded-t-lg bg-muted/40 lg:top-0 lg:h-full"
+              animate={{
+                left: indicatorStyle.left,
+                width: indicatorStyle.width,
+              }}
+              transition={{
+                type: 'spring',
+                stiffness: 380,
+                damping: 35,
+              }}
+            />
 
-          <div className="absolute bottom-0 left-0 right-0 h-px bg-border-subtle" />
+            <div className="absolute bottom-0 left-0 right-0 h-px bg-border-subtle lg:block" />
+          </div>
         </div>
 
         {MEAL_TYPES.map((mealType) => (
-          <TabPanel key={mealType} id={mealType} className="focus:outline-none">
+          <TabPanel
+            key={mealType}
+            id={mealType}
+            className="focus:outline-none sm:px-6 pt-4 lg:pt-0"
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${mealType}-${variant}`}
