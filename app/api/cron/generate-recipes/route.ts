@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { verifyCronSecret } from '@/lib/cron-auth'
 import { getDateKey, recipesExistForDate, uploadRecipes, uploadImage } from '@/lib/blob'
 import { generateRecipe } from '@/lib/ai/generate-recipe'
@@ -79,6 +80,7 @@ export async function GET(request: Request) {
       { status: 500 }
     )
   }
+  revalidatePath('/')
   return NextResponse.json({
     ok: true,
     message: 'Recipes generated and uploaded',
