@@ -53,6 +53,7 @@ describe('POST /api/waitlist', () => {
 
   it('should return 500 if RESEND_API_KEY is missing', async () => {
     delete process.env.RESEND_API_KEY
+    process.env.VERCEL_ENV = 'production'
 
     const request = new NextRequest('http://localhost:3000/api/waitlist', {
       method: 'POST',
@@ -68,6 +69,7 @@ describe('POST /api/waitlist', () => {
 
   it('should return 500 if RESEND_SEGMENT_ID is missing', async () => {
     delete process.env.RESEND_SEGMENT_ID
+    process.env.VERCEL_ENV = 'production'
 
     const request = new NextRequest('http://localhost:3000/api/waitlist', {
       method: 'POST',
