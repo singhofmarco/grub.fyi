@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { ChefHat, Leaf, RefreshCw, Sparkles } from 'lucide-react'
 
 export function HeroSection() {
   return (
@@ -34,9 +35,9 @@ export function HeroSection() {
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.2, duration: 0.4 }}
-              className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-lg"
+              className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10"
             >
-              🍳
+              <ChefHat className="h-5 w-5 text-primary" />
             </motion.div>
             <h1 className="font-serif text-xl font-semibold text-foreground sm:text-2xl">
               Daily Recipe Inspiration
@@ -51,15 +52,15 @@ export function HeroSection() {
 
           <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground sm:text-sm">
             <div className="flex items-center gap-1.5">
-              <span className="text-base">🌱</span>
+              <Leaf className="h-4 w-4 text-primary" />
               <span>Vegetarian & Vegan options</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="text-base">🔄</span>
+              <RefreshCw className="h-4 w-4 text-primary" />
               <span>New recipes daily</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="text-base">✨</span>
+              <Sparkles className="h-4 w-4 text-primary" />
               <span>AI-powered variety</span>
             </div>
           </div>

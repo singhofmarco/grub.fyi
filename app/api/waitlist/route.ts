@@ -8,8 +8,48 @@ const emailSchema = z.object({
   email: z.string().email('Please enter a valid email address'),
 })
 
+// Simple in-memory rate limiter
+const rateLimiter = new Map<string, { count: number; resetAt: number }>()
+const RATE_LIMIT_WINDOW = 60 * 1000 // 1 minute
+const MAX_REQUESTS = 3 // 3 requests per minute per IP
+
+function getRateLimitKey(request: NextRequest): string {
+  // Use IP address or fallback to a default for local development
+  return (
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    request.headers.get('x-real-ip') ||
+    'unknown'
+  )
+}
+
+function checkRateLimit(key: string): boolean {
+  const now = Date.now()
+  const record = rateLimiter.get(key)
+
+  if (!record || now > record.resetAt) {
+    rateLimiter.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW })
+    return true
+  }
+
+  if (record.count >= MAX_REQUESTS) {
+    return false
+  }
+
+  record.count++
+  return true
+}
+
 export async function POST(request: NextRequest) {
   try {
+    // Rate limiting check
+    const rateLimitKey = getRateLimitKey(request)
+    if (!checkRateLimit(rateLimitKey)) {
+      return NextResponse.json(
+        { error: 'Too many requests. Please try again in a minute.' },
+        { status: 429 }
+      )
+    }
+
     const body = await request.json()
 
     // Validate email

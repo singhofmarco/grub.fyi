@@ -71,6 +71,7 @@ describe('POST /api/waitlist', () => {
 
     const request = new NextRequest('http://localhost:3000/api/waitlist', {
       method: 'POST',
+      headers: { 'x-forwarded-for': 'segment-test' },
       body: JSON.stringify({ email: 'test@example.com' }),
     })
 

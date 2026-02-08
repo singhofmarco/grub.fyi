@@ -20,6 +20,24 @@ export const recipeOutputSchema = z.object({
 
 export type RecipeOutput = z.infer<typeof recipeOutputSchema>
 
+// Schema for bulk recipe generation (all 12 recipes at once)
+export const bulkRecipesOutputSchema = z.object({
+  breakfast_default: recipeOutputSchema,
+  breakfast_vegetarian: recipeOutputSchema,
+  breakfast_vegan: recipeOutputSchema,
+  lunch_default: recipeOutputSchema,
+  lunch_vegetarian: recipeOutputSchema,
+  lunch_vegan: recipeOutputSchema,
+  dinner_default: recipeOutputSchema,
+  dinner_vegetarian: recipeOutputSchema,
+  dinner_vegan: recipeOutputSchema,
+  snack_default: recipeOutputSchema,
+  snack_vegetarian: recipeOutputSchema,
+  snack_vegan: recipeOutputSchema,
+})
+
+export type BulkRecipesOutput = z.infer<typeof bulkRecipesOutputSchema>
+
 const MEAL_LABELS: Record<MealType, string> = {
   breakfast: 'breakfast',
   lunch: 'lunch',
@@ -44,4 +62,29 @@ Requirements:
 - Keep the recipe practical and easy to follow.
 - Write 4-8 clear steps.
 - Use a catchy, appetizing title and a short description (1-2 sentences).`
+}
+
+export function getBulkRecipesPrompt(): string {
+  return `Generate a complete day's worth of recipes: breakfast, lunch, dinner, and snack, each with three variants (default, vegetarian, vegan).
+
+CRITICAL VARIETY REQUIREMENTS:
+- Ensure maximum diversity across all meals throughout the day
+- Do NOT repeat the same main ingredients or cuisines across different meals
+- Example of BAD variety: spinach salad for lunch and spinach pasta for dinner
+- Example of GOOD variety: Mediterranean breakfast, Asian lunch, Italian dinner, Mexican snack
+- Vary cooking methods: if breakfast is baked, make lunch grilled or sautéed
+- Vary flavor profiles: balance rich, light, spicy, mild, sweet, and savory throughout the day
+- For vegetarian/vegan variants, don't just remove meat - create distinct, flavorful alternatives
+
+DIETARY REQUIREMENTS:
+- Default: Can include any ingredients (meat, fish, dairy, eggs, etc.)
+- Vegetarian: No meat, poultry, or fish. Eggs and dairy are allowed.
+- Vegan: No meat, poultry, fish, eggs, dairy, or honey.
+
+GENERAL REQUIREMENTS:
+- Provide both US measurements (cups, tbsp, tsp, oz) and metric (g, ml) for all ingredients
+- Keep recipes practical and easy to follow
+- Write 4-8 clear steps for each recipe
+- Use catchy, appetizing titles and short descriptions (1-2 sentences)
+- Ensure each recipe is complete and can stand alone`
 }
