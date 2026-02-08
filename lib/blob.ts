@@ -1,5 +1,5 @@
 import { list, put } from '@vercel/blob'
-import type { RecipesPayload } from './types'
+import type { MealType, RecipesPayload, Variant } from './types'
 
 export function getDateKey(date: Date = new Date()): string {
   return date.toISOString().split('T')[0]!
@@ -38,8 +38,10 @@ export async function getRecipesForToday(): Promise<RecipesPayload | null> {
 
 /**
  * Checks whether recipes for the given date already exist in Blob (idempotent cron).
+ * Returns false if BLOB_READ_WRITE_TOKEN is missing.
  */
 export async function recipesExistForDate(dateKey: string): Promise<boolean> {
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return false
   const prefix = `recipes-${dateKey}`
   const { blobs } = await list({ prefix })
   return blobs.some((b) => b.pathname === `${prefix}.json`)
@@ -61,8 +63,8 @@ export async function uploadRecipes(payload: RecipesPayload): Promise<{ url: str
  */
 export async function uploadImage(
   dateKey: string,
-  mealType: string,
-  variant: string,
+  mealType: MealType,
+  variant: Variant,
   buffer: Buffer
 ): Promise<string> {
   const pathname = `images/${dateKey}/${mealType}-${variant}.webp`

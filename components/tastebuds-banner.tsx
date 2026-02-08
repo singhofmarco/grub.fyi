@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from 'react'
 import { Button } from 'react-aria-components'
+import { TASTEBUDS_URL } from '@/lib/constants'
 
-const TASTEBUDS_URL = 'https://tastebudsai.com'
 const STORAGE_KEY = 'grub-tastebuds-banner-dismissed'
 const DISMISS_DAYS = 7
 

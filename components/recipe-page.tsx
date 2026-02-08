@@ -64,7 +64,7 @@ export function RecipePage({ payload }: RecipePageProps) {
   }, [mealFromUrl])
 
   useEffect(() => {
-    if (searchParams.get('meal') == null && searchParams.get('variant') == null) {
+    if (searchParams.get('meal') === null && searchParams.get('variant') === null) {
       const meal = getDefaultMealFromLocalTime()
       router.replace(`?meal=${meal}&variant=default`, { scroll: false })
     }

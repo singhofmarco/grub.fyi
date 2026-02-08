@@ -1,4 +1,3 @@
-import { Suspense } from 'react'
 import { getRecipesForToday } from '@/lib/blob'
 import { RecipePage } from '@/components/recipe-page'
 
@@ -16,9 +15,5 @@ export default async function Home() {
       </div>
     )
   }
-  return (
-    <Suspense fallback={<div className="mx-auto max-w-4xl px-4 py-8 sm:px-6" />}>
-      <RecipePage payload={payload} />
-    </Suspense>
-  )
+  return <RecipePage payload={payload} />
 }
