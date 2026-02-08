@@ -10,6 +10,27 @@ const mockRecipeOutput = {
   portions: 2,
 }
 
+const MEAL_VARIANT_KEYS = [
+  'breakfast_default',
+  'breakfast_vegetarian',
+  'breakfast_vegan',
+  'lunch_default',
+  'lunch_vegetarian',
+  'lunch_vegan',
+  'dinner_default',
+  'dinner_vegetarian',
+  'dinner_vegan',
+  'snack_default',
+  'snack_vegetarian',
+  'snack_vegan',
+] as const
+
+function mockBulkRecipes() {
+  return Object.fromEntries(
+    MEAL_VARIANT_KEYS.map((key) => [key, { ...mockRecipeOutput, title: `${key} Recipe` }])
+  ) as Record<(typeof MEAL_VARIANT_KEYS)[number], typeof mockRecipeOutput>
+}
+
 vi.mock('@/lib/blob', () => ({
   getDateKey: vi.fn(() => '2025-02-08'),
   recipesExistForDate: vi.fn(),
@@ -17,12 +38,12 @@ vi.mock('@/lib/blob', () => ({
   uploadImage: vi.fn(),
 }))
 
-vi.mock('@/lib/ai/generate-recipe', () => ({
-  generateRecipe: vi.fn(),
-}))
-
 vi.mock('@/lib/ai/generate-recipe-image', () => ({
   generateAndOptimizeRecipeImage: vi.fn(),
+}))
+
+vi.mock('@/lib/ai/generate-recipe', () => ({
+  generateAllRecipes: vi.fn(),
 }))
 
 vi.mock('next/cache', () => ({
@@ -31,8 +52,8 @@ vi.mock('next/cache', () => ({
 
 import { recipesExistForDate, uploadRecipes, uploadImage } from '@/lib/blob'
 import { revalidatePath } from 'next/cache'
-import { generateRecipe } from '@/lib/ai/generate-recipe'
 import { generateAndOptimizeRecipeImage } from '@/lib/ai/generate-recipe-image'
+import { generateAllRecipes } from '@/lib/ai/generate-recipe'
 
 describe('GET /api/cron/generate-recipes', () => {
   const originalEnv = process.env
@@ -41,7 +62,7 @@ describe('GET /api/cron/generate-recipes', () => {
   beforeEach(() => {
     process.env = { ...originalEnv }
     vi.mocked(recipesExistForDate).mockResolvedValue(false)
-    vi.mocked(generateRecipe).mockResolvedValue(mockRecipeOutput as never)
+    vi.mocked(generateAllRecipes).mockResolvedValue(mockBulkRecipes() as never)
     vi.mocked(generateAndOptimizeRecipeImage).mockResolvedValue(Buffer.from('image'))
     vi.mocked(uploadImage).mockResolvedValue('https://blob.example/image.webp')
     vi.mocked(uploadRecipes).mockResolvedValue({ url: 'https://blob.example/recipes.json' })
@@ -86,7 +107,7 @@ describe('GET /api/cron/generate-recipes', () => {
     expect(body.date).toBe('2025-02-08')
 
     expect(recipesExistForDate).toHaveBeenCalledWith('2025-02-08')
-    expect(generateRecipe).toHaveBeenCalled()
+    expect(generateAllRecipes).toHaveBeenCalled()
     expect(generateAndOptimizeRecipeImage).toHaveBeenCalled()
     expect(uploadImage).toHaveBeenCalled()
     expect(uploadRecipes).toHaveBeenCalled()

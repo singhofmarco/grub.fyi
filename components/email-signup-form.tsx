@@ -132,7 +132,7 @@ export function EmailSignupForm({ size = 'default', className = '' }: EmailSignu
               className="flex items-center gap-2 text-sm text-green-600 dark:text-green-400"
             >
               <CheckCircle2 className="h-4 w-4 flex-shrink-0" />
-              <span>Success! You&apos;ll be the first to know when Tastebuds AI launches.</span>
+              <span>Success! You&apos;ll be the first to know when we launch.</span>
             </motion.div>
           )}
           {state === 'error' && errorMessage && (
@@ -150,9 +150,7 @@ export function EmailSignupForm({ size = 'default', className = '' }: EmailSignu
       </form>
 
       {isCompact && (
-        <p className="mt-2 text-xs text-muted-foreground">
-          Be the first to know when Tastebuds AI launches
-        </p>
+        <p className="mt-2 text-xs text-muted-foreground">Be the first to know when we launch</p>
       )}
     </div>
   )

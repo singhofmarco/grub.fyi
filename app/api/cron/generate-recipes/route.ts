@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
 import { verifyCronSecret } from '@/lib/cron-auth'
 import { getDateKey, recipesExistForDate, uploadRecipes, uploadImage } from '@/lib/blob'
-import { generateRecipe } from '@/lib/ai/generate-recipe'
+import { generateAllRecipes } from '@/lib/ai/generate-recipe'
 import { generateAndOptimizeRecipeImage } from '@/lib/ai/generate-recipe-image'
 import type { MealType, Variant } from '@/lib/types'
 import { MEAL_TYPES, VARIANTS } from '@/lib/types'
@@ -25,17 +25,39 @@ export async function GET(request: Request) {
       date: dateKey,
     })
   }
+
+  // Generate all recipes in a single AI call
+  let bulkRecipes
+  try {
+    bulkRecipes = await generateAllRecipes()
+  } catch (err) {
+    console.error('Failed to generate bulk recipes:', err)
+    return NextResponse.json(
+      {
+        error: 'Bulk recipe generation failed',
+        cause: err instanceof Error ? err.message : String(err),
+      },
+      { status: 500 }
+    )
+  }
+
+  // Map the bulk output to the structured format and generate images
   const recipes: Record<MealType, Record<Variant, Recipe>> = {} as Record<
     MealType,
     Record<Variant, Recipe>
   >
+
   for (const mealType of MEAL_TYPES) {
     recipes[mealType] = {} as Record<Variant, Recipe>
     for (const variant of VARIANTS) {
+      const key = `${mealType}_${variant}` as keyof typeof bulkRecipes
+      const recipeOutput = bulkRecipes[key]
+
       try {
-        const recipeOutput = await generateRecipe(mealType, variant)
+        // Generate image for this recipe
         const imageBuffer = await generateAndOptimizeRecipeImage(recipeOutput.title)
         const imageUrl = await uploadImage(dateKey, mealType, variant, imageBuffer)
+
         const recipe: Recipe = {
           title: recipeOutput.title,
           description: recipeOutput.description,
@@ -47,10 +69,10 @@ export async function GET(request: Request) {
         }
         recipes[mealType][variant] = recipe
       } catch (err) {
-        console.error(`Failed to generate recipe ${mealType}/${variant}:`, err)
+        console.error(`Failed to generate image for ${mealType}/${variant}:`, err)
         return NextResponse.json(
           {
-            error: 'Recipe generation failed',
+            error: 'Image generation failed',
             mealType,
             variant,
             cause: err instanceof Error ? err.message : String(err),

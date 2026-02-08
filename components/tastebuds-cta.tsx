@@ -54,8 +54,7 @@ export function TastebudsCta() {
             <p className="mb-8 text-sm leading-relaxed text-muted-foreground sm:text-base">
               <span className="font-medium text-foreground">Tastebuds AI</span> lets you generate
               any recipe you can imagine. Customize ingredients, dietary preferences, cooking time,
-              and more. Launch date:{' '}
-              <span className="font-semibold text-primary">February 16, 2026</span>
+              and more. Coming soon.
             </p>
 
             <div className="mx-auto max-w-md">

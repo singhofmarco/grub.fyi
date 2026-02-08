@@ -1,17 +1,20 @@
 import { generateText, Output } from 'ai'
 import { openai } from '@ai-sdk/openai'
-import { getRecipePrompt, recipeOutputSchema, type RecipeOutput } from './recipe-schema'
-import type { MealType, Variant } from '../types'
+import {
+  getBulkRecipesPrompt,
+  bulkRecipesOutputSchema,
+  type BulkRecipesOutput,
+} from './recipe-schema'
 
-export async function generateRecipe(mealType: MealType, variant: Variant): Promise<RecipeOutput> {
+export async function generateAllRecipes(): Promise<BulkRecipesOutput> {
   const { output } = await generateText({
-    model: openai('gpt-4o-mini'),
-    prompt: getRecipePrompt(mealType, variant),
+    model: openai('gpt-4o'),
+    prompt: getBulkRecipesPrompt(),
     output: Output.object({
-      schema: recipeOutputSchema,
-      name: 'Recipe',
-      description: 'A single recipe with US and metric ingredients',
+      schema: bulkRecipesOutputSchema,
+      name: 'DailyRecipes',
+      description: 'A complete day of recipes with variety and dietary options',
     }),
   })
-  return output as RecipeOutput
+  return output as BulkRecipesOutput
 }
