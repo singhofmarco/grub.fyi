@@ -1,5 +1,5 @@
-import { timingSafeEqual } from 'crypto'
 import { NextResponse } from 'next/server'
+import { verifyCronSecret } from '@/lib/cron-auth'
 import { getDateKey, recipesExistForDate, uploadRecipes, uploadImage } from '@/lib/blob'
 import { generateRecipe } from '@/lib/ai/generate-recipe'
 import { generateAndOptimizeRecipeImage } from '@/lib/ai/generate-recipe-image'
@@ -10,17 +10,6 @@ import type { Recipe } from '@/lib/types'
 export const maxDuration = 300
 
 const REQUIRED_CRON_ENV = ['CRON_SECRET', 'BLOB_READ_WRITE_TOKEN', 'OPENAI_API_KEY'] as const
-
-function verifyCronSecret(request: Request): boolean {
-  const authHeader = request.headers.get('authorization')
-  const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null
-  const secret = process.env.CRON_SECRET
-  if (!secret || !token) return false
-  if (token.length !== secret.length) return false
-  const a = Buffer.from(token, 'utf8')
-  const b = Buffer.from(secret, 'utf8')
-  return a.length === b.length && timingSafeEqual(a, b)
-}
 
 export async function GET(request: Request) {
   if (!verifyCronSecret(request)) {
