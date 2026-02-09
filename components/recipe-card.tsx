@@ -212,7 +212,7 @@ export function RecipeCard({
 
         {/* Ingredients - Mobile: 5th, Desktop: Left column */}
         <section
-          className="order-3 flex flex-col gap-3 px-4 pt-6 sm:px-6 lg:order-3 lg:pl-6 lg:pr-0 lg:pt-4"
+          className="order-3 flex flex-col gap-3 px-4 pb-4 sm:pb-6 pt-6 sm:px-6 lg:order-3 lg:pl-6 lg:pr-0 lg:pt-4"
           aria-labelledby="ingredients-heading"
         >
           <div className="flex  items-center justify-between gap-3">
@@ -266,7 +266,7 @@ export function RecipeCard({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.15 }}
-              className="list-none space-y-2.5"
+              className="list-none space-y-2.5 pt-2 lg:pt-5"
             >
               {ingredients.map((ingredient, index) => (
                 <motion.li
@@ -293,7 +293,7 @@ export function RecipeCard({
 
         {/* Steps - Mobile: 6th, Desktop: Right column */}
         <section
-          className="order-4 flex flex-col gap-3 px-4 pb-6 pt-6 sm:px-6 sm:pb-8 lg:order-4 lg:pl-0 lg:pr-6 lg:pt-2"
+          className="order-4 flex flex-col gap-3 px-4 pb-6 pt-6 sm:px-6 sm:pb-8 lg:order-4 lg:pl-0 lg:pr-6 lg:pt-3"
           aria-labelledby="steps-heading"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
