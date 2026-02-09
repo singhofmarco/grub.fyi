@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Bot, Zap, Target, Globe } from 'lucide-react'
+import { Bot, Zap, Target, Globe, ChefHat } from 'lucide-react'
 import { EmailSignupForm } from './email-signup-form'
 import { TASTEBUDS_URL } from '@/lib/constants'
 
@@ -83,19 +83,20 @@ export function TastebudsCta() {
         </motion.div>
 
         {/* Footer credits */}
-        <div className="mt-8 text-center text-xs text-muted-foreground">
-          <p>
-            Made with care by the{' '}
+        <div className="mt-8 flex flex-col items-center gap-1 text-center text-xs text-muted-foreground">
+          <p className="flex items-center justify-center gap-1.5">
+            <ChefHat className="h-3.5 w-3.5 text-primary" aria-hidden />
+            Cooked up by{' '}
             <a
-              href={TASTEBUDS_URL}
+              href="https://singhof.dev"
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-foreground underline underline-offset-2 hover:text-primary"
             >
-              Tastebuds AI
-            </a>{' '}
-            team
+              Marco Singhof
+            </a>
           </p>
+          <p className="text-[10px] opacity-80">No AI was harmed in the making of this grub.</p>
         </div>
       </div>
     </footer>
