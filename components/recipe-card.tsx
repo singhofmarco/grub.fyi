@@ -78,11 +78,11 @@ export function RecipeCard({
   }, [wakeLock])
 
   return (
-    <article className="rounded-[--radius-lg] lg:rounded-t-none lg:border lg:border-t-0 lg:border-border-subtle bg-card shadow-sm overflow-hidden">
+    <article className="rounded-lg lg:border lg:border-border-subtle bg-card shadow-sm overflow-hidden">
       <div className="flex flex-col lg:grid lg:grid-cols-[1fr_1.1fr] lg:gap-10">
         {/* Image - Mobile: 1st, Desktop: Left column */}
         <motion.div
-          className="relative aspect-4/3 w-full overflow-hidden lg:order-1 lg:aspect-square lg:rounded-[--radius-md] lg:border lg:border-border-subtle lg:m-6 lg:mb-0"
+          className="relative aspect-4/3 w-full overflow-hidden lg:order-1 lg:aspect-square lg:rounded-md lg:border lg:border-border-subtle lg:m-6 lg:mb-0"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
@@ -228,7 +228,7 @@ export function RecipeCard({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.15 }}
-              className="list-none space-y-3 rounded-[--radius-sm] border border-border-subtle bg-background p-4 sm:p-5"
+              className="list-none space-y-3 rounded-sm border border-border-subtle bg-background p-4 sm:p-5"
             >
               {ingredients.map((ingredient, index) => (
                 <li
