@@ -130,6 +130,7 @@ interface AnimatedRecipeContentProps {
   onUnitsChange: (units: 'us' | 'metric') => void
   onShare: () => void
   shareFeedback: boolean
+  dateKey?: string
 }
 
 function AnimatedRecipeContent({
@@ -140,6 +141,7 @@ function AnimatedRecipeContent({
   onUnitsChange,
   onShare,
   shareFeedback,
+  dateKey,
 }: AnimatedRecipeContentProps) {
   return (
     <AnimatePresence mode="wait">
@@ -160,6 +162,7 @@ function AnimatedRecipeContent({
           onUnitsChange={onUnitsChange}
           onShare={onShare}
           shareFeedback={shareFeedback}
+          dateKey={dateKey}
         />
       </motion.div>
     </AnimatePresence>
@@ -255,7 +258,7 @@ export function RecipePage({ payload }: RecipePageProps) {
               </div>
             }
           />
-          <HeroSection />
+          <HeroSection dateKey={payload.date} />
 
           {/* Variant Selector */}
           <VariantSelector variant={variant} onVariantChange={handleVariantChange} />
@@ -271,6 +274,7 @@ export function RecipePage({ payload }: RecipePageProps) {
                 onUnitsChange={setUnits}
                 onShare={copyUrl}
                 shareFeedback={shareFeedback}
+                dateKey={payload.date}
               />
             </TabPanel>
           ))}
@@ -281,7 +285,7 @@ export function RecipePage({ payload }: RecipePageProps) {
       <div className="hidden lg:block">
         <Header />
         <div className="mx-auto max-w-4xl">
-          <HeroSection />
+          <HeroSection dateKey={payload.date} />
           {/* Variant Selector */}
           <VariantSelector variant={variant} onVariantChange={handleVariantChange} />
 

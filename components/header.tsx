@@ -1,9 +1,11 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import { MoonStarIcon, SunMedium } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from 'react-aria-components'
 import type { ReactNode } from 'react'
+import { formatShortDate } from '@/lib/date-utils'
 
 function getTheme(): 'light' | 'dark' {
   if (typeof document === 'undefined') return 'light'
@@ -28,12 +30,15 @@ export function Header({ mobileTabBar }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
       <div className="mx-auto max-w-4xl">
-        {/* Top row with logo and theme toggle */}
+        {/* Top row with logo, date, and theme toggle */}
         <div className="flex h-14 items-center justify-between px-4 sm:px-6">
           <Link href="/" className="font-serif text-xl font-medium text-foreground no-underline">
             grub.fyi
           </Link>
-          <ThemeToggle />
+          <div className="flex items-center gap-4">
+            <CompactDate />
+            <ThemeToggle />
+          </div>
         </div>
 
         {/* Mobile tab navigation (rendered when provided) */}
@@ -42,6 +47,27 @@ export function Header({ mobileTabBar }: HeaderProps) {
         )}
       </div>
     </header>
+  )
+}
+
+function CompactDate() {
+  const [date, setDate] = useState(() => formatShortDate())
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setDate(formatShortDate())
+    }, 60000) // Update every minute to catch day transitions
+
+    return () => clearInterval(interval)
+  }, [])
+
+  return (
+    <time
+      dateTime={new Date().toISOString().split('T')[0]}
+      className="hidden text-xs font-medium text-muted-foreground sm:block"
+    >
+      {date}
+    </time>
   )
 }
 
