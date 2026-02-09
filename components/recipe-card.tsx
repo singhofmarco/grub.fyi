@@ -193,31 +193,16 @@ export function RecipeCard({
 
         {/* Ingredients - Mobile: 5th, Desktop: Left column */}
         <section
-          className="order-3 flex flex-col gap-3 px-4 pt-6 sm:px-6 lg:order-3 lg:px-6 lg:pt-4"
+          className="order-3 flex flex-col gap-3 px-4 pt-6 sm:px-6 lg:order-3 lg:pl-6 lg:pr-0 lg:pt-4"
           aria-labelledby="ingredients-heading"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <h2
-                id="ingredients-heading"
-                className="font-serif text-xl font-semibold text-foreground sm:text-2xl"
-              >
-                Ingredients
-              </h2>
-              <AnimatePresence>
-                {scale !== 1 && (
-                  <motion.span
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
-                    transition={{ duration: 0.2 }}
-                    className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary"
-                  >
-                    ×{scale.toFixed(1).replace('.0', '')}
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </div>
+          <div className="flex  items-center justify-between gap-3">
+            <h2
+              id="ingredients-heading"
+              className="font-serif text-xl font-semibold text-foreground sm:text-2xl"
+            >
+              Ingredients
+            </h2>
 
             {/* Portions Control */}
             <NumberField
@@ -289,7 +274,7 @@ export function RecipeCard({
 
         {/* Steps - Mobile: 6th, Desktop: Right column */}
         <section
-          className="order-4 flex flex-col gap-3 px-4 pb-6 pt-6 sm:px-6 sm:pb-8 lg:order-4 lg:pl-6 lg:pr-6 lg:pt-2"
+          className="order-4 flex flex-col gap-3 px-4 pb-6 pt-6 sm:px-6 sm:pb-8 lg:order-4 lg:pl-0 lg:pr-6 lg:pt-2"
           aria-labelledby="steps-heading"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
