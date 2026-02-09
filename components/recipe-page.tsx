@@ -195,7 +195,7 @@ export function RecipePage({ payload }: RecipePageProps) {
         className="w-full"
         aria-label="Meal type"
       >
-        <div className="px-4 sm:px-6 lg:mb-6 sticky top-14 z-20 bg-background/95 backdrop-blur-sm border-b border-border-subtle  shadow-sm lg:relative lg:top-0 lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none lg:shadow-none">
+        <div className="px-4 sm:px-6 sticky top-14 z-20 bg-background/95 backdrop-blur-sm border-b border-border-subtle  shadow-sm lg:relative lg:top-0 lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none lg:shadow-none">
           <div className="relative ">
             <TabList className="relative flex gap-1 sm:gap-2 py-2 lg:py-0">
               {MEAL_TYPES.map((mealType) => (
@@ -205,30 +205,16 @@ export function RecipePage({ payload }: RecipePageProps) {
                   ref={(el) => {
                     tabRefs.current[mealType] = el
                   }}
-                  className="relative z-10 flex-1 cursor-pointer rounded-t-lg px-3 py-3 text-center font-serif text-sm font-medium text-muted-foreground outline-none ring-offset-2 ring-offset-background transition-colors hover:text-foreground data-[selected]:text-foreground focus-visible:ring-2 focus-visible:ring-primary sm:flex-none sm:px-6 sm:py-3 sm:text-sm"
+                  className="relative z-10 flex-1 cursor-pointer rounded-t-lg px-3 py-3 text-center font-serif text-sm font-medium text-muted-foreground outline-none ring-offset-2 ring-offset-background transition-colors hover:text-foreground selected:text-foreground focus-visible:ring-2 focus-visible:ring-primary sm:flex-none sm:px-6 sm:py-3 sm:text-sm"
                 >
                   <span className="relative z-10">{MEAL_LABELS[mealType]}</span>
                 </Tab>
               ))}
             </TabList>
 
-            {/* Animated Tab Indicator */}
-            <motion.div
-              className="absolute bottom-0 h-0.5 rounded-full bg-primary shadow-[0_0_8px_rgba(217,119,6,0.3)]"
-              animate={{
-                left: indicatorStyle.left,
-                width: indicatorStyle.width,
-              }}
-              transition={{
-                type: 'spring',
-                stiffness: 380,
-                damping: 35,
-              }}
-            />
-
             {/* Tab Background */}
             <motion.div
-              className="absolute top-2 h-[calc(100%-8px)] rounded-t-lg bg-muted/40 lg:top-0 lg:h-full"
+              className="absolute top-1 h-[calc(100%-5px)] rounded-t-lg bg-card border border-b-primary lg:border-b-0 border-border-subtle lg:top-0 lg:h-full"
               animate={{
                 left: indicatorStyle.left,
                 width: indicatorStyle.width,
@@ -240,7 +226,7 @@ export function RecipePage({ payload }: RecipePageProps) {
               }}
             />
 
-            <div className="absolute bottom-0 left-0 right-0 h-px bg-border-subtle lg:block" />
+            <div className="absolute bottom-0 left-0 right-0 h-px bg-border-subtle lg:hidden" />
           </div>
         </div>
 
@@ -248,7 +234,7 @@ export function RecipePage({ payload }: RecipePageProps) {
           <TabPanel
             key={mealType}
             id={mealType}
-            className="focus:outline-none sm:px-6 pt-4 lg:pt-0 lg:mb-6"
+            className="focus:outline-none sm:px-6 lg:pt-0 lg:mb-6"
           >
             <AnimatePresence mode="wait">
               <motion.div
