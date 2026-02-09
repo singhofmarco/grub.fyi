@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Inter, Lora, Roboto_Mono } from 'next/font/google'
 import './globals.css'
 import { ThemeScript } from '@/components/theme-script'
@@ -27,6 +27,11 @@ export const metadata: Metadata = {
   title: 'grub.fyi — Daily recipes',
   description:
     'AI-generated daily recipes for breakfast, lunch, dinner, and snack. Vegetarian and vegan options. From the makers of Tastebuds AI.',
+}
+
+export const viewport: Viewport = {
+  maximumScale: 1.0,
+  userScalable: false,
 }
 
 export default function RootLayout({
