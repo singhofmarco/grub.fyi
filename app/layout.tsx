@@ -49,9 +49,7 @@ export default function RootLayout({
         <ThemeScript />
       </head>
       <body className={`antialiased min-h-screen flex flex-col bg-background text-foreground`}>
-        <Header />
         <TastebudsBanner />
-        <HeroSection />
         <main className="flex-1">{children}</main>
         <TastebudsCta />
         <Analytics />
