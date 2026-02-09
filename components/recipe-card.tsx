@@ -146,7 +146,7 @@ export function RecipeCard({
         </motion.div>
 
         {/* Title, Description, Share - Mobile: 2nd-4th, Desktop: Right column top */}
-        <div className="order-2 flex flex-col gap-4 px-4 pt-4 sm:px-6 sm:pt-6 lg:order-2 lg:px-0 lg:pr-6">
+        <div className="order-2 flex flex-col gap-4 px-4 pt-4 sm:px-6 sm:pt-6 lg:order-2 lg:px-0 lg:pr-6 lg:pt-6 lg:pb-4">
           <motion.h1
             className="font-serif text-2xl font-semibold leading-tight text-foreground sm:text-3xl lg:text-3xl"
             initial={{ opacity: 0, y: 8 }}
@@ -193,7 +193,7 @@ export function RecipeCard({
 
         {/* Ingredients - Mobile: 5th, Desktop: Left column */}
         <section
-          className="order-3 flex flex-col gap-3 px-4 pt-6 sm:px-6 lg:order-3 lg:px-6 lg:pt-0"
+          className="order-3 flex flex-col gap-3 px-4 pt-6 sm:px-6 lg:order-3 lg:px-6 lg:pt-4"
           aria-labelledby="ingredients-heading"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -284,7 +284,7 @@ export function RecipeCard({
 
         {/* Steps - Mobile: 6th, Desktop: Right column */}
         <section
-          className="order-4 flex flex-col gap-3 px-4 pb-6 pt-6 sm:px-6 sm:pb-8 lg:order-4 lg:px-0 lg:pr-6 lg:pt-4"
+          className="order-4 flex flex-col gap-3 px-4 pb-6 pt-6 sm:px-6 sm:pb-8 lg:order-4 lg:pl-6 lg:pr-6 lg:pt-2"
           aria-labelledby="steps-heading"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
