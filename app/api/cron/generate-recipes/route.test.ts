@@ -227,6 +227,29 @@ describe('GET /api/cron/generate-recipes', () => {
     expect(uploadImage).toHaveBeenCalledTimes(12)
   })
 
+  it('calls image generator with title and ingredients for each recipe', async () => {
+    process.env.CRON_SECRET = CRON_SECRET
+    process.env.BLOB_READ_WRITE_TOKEN = 'test-blob-token'
+    process.env.OPENAI_API_KEY = 'test-openai-key'
+
+    const bulkRecipes = mockBulkRecipes()
+    vi.mocked(generateAllRecipes).mockResolvedValue(bulkRecipes as never)
+
+    const request = new Request('http://localhost:3000/api/cron/generate-recipes', {
+      headers: { authorization: `Bearer ${CRON_SECRET}` },
+    })
+    await GET(request)
+
+    expect(generateAndOptimizeRecipeImage).toHaveBeenCalledTimes(12)
+    for (const key of MEAL_VARIANT_KEYS) {
+      const recipe = bulkRecipes[key]
+      expect(generateAndOptimizeRecipeImage).toHaveBeenCalledWith({
+        title: recipe.title,
+        ingredients: recipe.ingredients_us,
+      })
+    }
+  })
+
   it('uploads recipes with correct structure', async () => {
     process.env.CRON_SECRET = CRON_SECRET
     process.env.BLOB_READ_WRITE_TOKEN = 'test-blob-token'

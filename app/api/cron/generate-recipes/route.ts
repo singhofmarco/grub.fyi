@@ -55,7 +55,10 @@ export async function GET(request: Request) {
 
       try {
         // Generate image for this recipe
-        const imageBuffer = await generateAndOptimizeRecipeImage(recipeOutput.title)
+        const imageBuffer = await generateAndOptimizeRecipeImage({
+          title: recipeOutput.title,
+          ingredients: recipeOutput.ingredients_us,
+        })
         const imageUrl = await uploadImage(dateKey, mealType, variant, imageBuffer)
 
         const recipe: Recipe = {
