@@ -7,12 +7,22 @@ const TARGET_WIDTH = 800
 const TARGET_HEIGHT = 800
 const WEBP_QUALITY = 75
 
+/** Input for image prompt: title + ingredient names. */
+export type RecipeImageInput = {
+  title: string
+  ingredients: readonly { name: string }[]
+}
+
 /**
- * Generates a food image for a recipe title using GPT-image-1.5,
+ * Generates a food image for a recipe using GPT-image-1.5 (title + ingredients in prompt),
  * then compresses to ~60KB WebP with Sharp.
  */
-export async function generateAndOptimizeRecipeImage(recipeTitle: string): Promise<Buffer> {
-  const prompt = `Professional food photography of ${recipeTitle}, appetizing, natural lighting, shallow depth of field, on a clean plate or bowl.`
+export async function generateAndOptimizeRecipeImage(input: RecipeImageInput): Promise<Buffer> {
+  const { title, ingredients } = input
+  const ingredientList = ingredients.length > 0 ? ingredients.map((i) => i.name).join(', ') : ''
+  const prompt = ingredientList
+    ? `Professional food photography of ${title}, featuring ${ingredientList}. Appetizing, natural lighting, shallow depth of field, on a clean plate or bowl.`
+    : `Professional food photography of ${title}, appetizing, natural lighting, shallow depth of field, on a clean plate or bowl.`
   const { image } = await generateImage({
     model: openai.image('gpt-image-1.5'),
     prompt,
