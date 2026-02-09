@@ -6,6 +6,50 @@ import { motion, AnimatePresence } from 'framer-motion'
 import type { Recipe } from '@/lib/types'
 import { CheckIcon, Lightbulb, LightbulbOff, MinusIcon, PlusIcon, ShareIcon } from 'lucide-react'
 
+// Convert decimal to fraction display (US only, metric uses decimals)
+function formatQuantity(quantity: string, useMetric: boolean): string {
+  const num = parseFloat(quantity)
+  if (Number.isNaN(num)) return quantity
+
+  // Handle whole numbers
+  if (Number.isInteger(num)) return num.toString()
+
+  // For metric, always use decimals
+  if (useMetric) {
+    return num.toFixed(2).replace(/\.?0+$/, '')
+  }
+
+  // For US measurements, use fractions
+  const whole = Math.floor(num)
+  const decimal = num - whole
+
+  // Common fractions mapping
+  const fractions: Record<string, string> = {
+    '0.25': '¼',
+    '0.33': '⅓',
+    '0.333': '⅓',
+    '0.5': '½',
+    '0.66': '⅔',
+    '0.666': '⅔',
+    '0.67': '⅔',
+    '0.75': '¾',
+    '0.125': '⅛',
+    '0.375': '⅜',
+    '0.625': '⅝',
+    '0.875': '⅞',
+  }
+
+  // Check common fractions
+  for (const [key, symbol] of Object.entries(fractions)) {
+    if (Math.abs(parseFloat(key) - decimal) < 0.01) {
+      return whole > 0 ? `${whole}${symbol}` : symbol
+    }
+  }
+
+  // If no match, return formatted decimal
+  return num.toFixed(2).replace(/\.?0+$/, '')
+}
+
 interface RecipeCardProps {
   recipe: Recipe
   units: 'us' | 'metric'
@@ -79,7 +123,7 @@ export function RecipeCard({
   }, [wakeLock])
 
   return (
-    <article className="rounded-lg bg-card shadow-sm overflow-hidden lg:rounded-t-none lg:border lg:border-t-0 lg:border-border-subtle">
+    <article className="rounded-lg bg-card shadow-sm overflow-hidden lg:rounded-t-none lg:border lg:border-t-0 lg:border-border-subtle mb-6">
       <div className="flex flex-col lg:grid lg:grid-cols-[1fr_1.1fr] lg:gap-10">
         {/* Image - Mobile: 1st, Desktop: Left column */}
         <motion.div
@@ -153,12 +197,27 @@ export function RecipeCard({
           aria-labelledby="ingredients-heading"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2
-              id="ingredients-heading"
-              className="font-serif text-xl font-semibold text-foreground sm:text-2xl"
-            >
-              Ingredients
-            </h2>
+            <div className="flex items-center gap-2">
+              <h2
+                id="ingredients-heading"
+                className="font-serif text-xl font-semibold text-foreground sm:text-2xl"
+              >
+                Ingredients
+              </h2>
+              <AnimatePresence>
+                {scale !== 1 && (
+                  <motion.span
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.8 }}
+                    transition={{ duration: 0.2 }}
+                    className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary"
+                  >
+                    ×{scale.toFixed(1).replace('.0', '')}
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </div>
 
             {/* Portions Control */}
             <NumberField
@@ -170,22 +229,22 @@ export function RecipeCard({
               formatOptions={{ minimumFractionDigits: 0, maximumFractionDigits: 0 }}
               className="flex items-center gap-2"
             >
-              <Label className="text-xs font-medium text-muted-foreground sm:text-sm">
-                Portions
-              </Label>
-              <Group className="relative inline-flex items-center overflow-hidden rounded-lg border border-border-subtle bg-background shadow-sm">
+              <Group className="relative inline-flex items-center overflow-hidden rounded-full border border-border-subtle bg-muted/30 shadow-sm">
                 <Button
                   slot="decrement"
-                  className="h-9 px-3 text-foreground outline-none transition-colors hover:bg-muted focus-visible:bg-muted active:scale-95 sm:h-10 sm:px-3.5"
+                  className="h-8 px-2.5 text-foreground outline-none transition-all hover:bg-muted/50 focus-visible:bg-muted active:scale-95 sm:h-9 sm:px-3"
                 >
-                  <MinusIcon className="size-4 text-muted-foreground shrink-0" />
+                  <MinusIcon className="size-3.5 text-muted-foreground shrink-0 sm:size-4" />
                 </Button>
-                <Input className="w-14 border-x border-border-subtle bg-card px-2 py-2 text-center text-sm font-medium tabular-nums text-foreground outline-none sm:w-16" />
+                <div className="flex items-center gap-1.5 px-3 sm:px-3.5">
+                  <Input className="w-7 bg-transparent px-0 py-1 text-center text-sm font-semibold tabular-nums text-foreground outline-none sm:w-8" />
+                  <span className="text-xs font-medium text-muted-foreground">portions</span>
+                </div>
                 <Button
                   slot="increment"
-                  className="h-9 px-3 text-foreground outline-none transition-colors hover:bg-muted focus-visible:bg-muted active:scale-95 sm:h-10 sm:px-3.5"
+                  className="h-8 px-2.5 text-foreground outline-none transition-all hover:bg-muted/50 focus-visible:bg-muted active:scale-95 sm:h-9 sm:px-3"
                 >
-                  <PlusIcon className="size-4 text-muted-foreground shrink-0" />
+                  <PlusIcon className="size-3.5 text-muted-foreground shrink-0 sm:size-4" />
                 </Button>
               </Group>
             </NumberField>
@@ -198,20 +257,26 @@ export function RecipeCard({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.15 }}
-              className="list-none space-y-3 rounded-sm border border-border-subtle bg-background p-4 sm:p-5"
+              className="list-none space-y-2.5"
             >
               {ingredients.map((ingredient, index) => (
-                <li
+                <motion.li
                   key={ingredient?.name ? `${ingredient.name}-${index}` : index}
-                  className="flex items-baseline justify-between gap-4 text-sm sm:text-base"
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.2, delay: 0.02 * index, ease: [0.23, 1, 0.32, 1] }}
+                  className="flex items-baseline gap-3 text-sm sm:text-base"
                 >
-                  <span className="min-w-0 flex-1 text-foreground capitalize">
+                  <span className="flex items-baseline gap-1.5 shrink-0 min-w-[4.5rem] sm:min-w-[5rem]">
+                    <span className="font-semibold tabular-nums text-primary">
+                      {formatQuantity(ingredient.quantity, units === 'metric')}
+                    </span>
+                    <span className="text-xs text-muted-foreground">{ingredient.unit}</span>
+                  </span>
+                  <span className="min-w-0 flex-1 text-foreground capitalize leading-relaxed">
                     {ingredient?.name ?? ''}
                   </span>
-                  <span className="shrink-0 text-sm font-medium tabular-nums text-primary sm:text-base">
-                    {ingredient.quantity} {ingredient.unit}
-                  </span>
-                </li>
+                </motion.li>
               ))}
             </motion.ul>
           </AnimatePresence>
