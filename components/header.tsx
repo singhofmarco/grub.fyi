@@ -3,6 +3,7 @@
 import { MoonStarIcon, SunMedium } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from 'react-aria-components'
+import type { ReactNode } from 'react'
 
 function getTheme(): 'light' | 'dark' {
   if (typeof document === 'undefined') return 'light'
@@ -19,14 +20,26 @@ function setTheme(theme: 'light' | 'dark') {
   }
 }
 
-export function Header() {
+interface HeaderProps {
+  mobileTabBar?: ReactNode
+}
+
+export function Header({ mobileTabBar }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-10 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
-      <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="font-serif text-xl font-medium text-foreground no-underline">
-          grub.fyi
-        </Link>
-        <ThemeToggle />
+    <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
+      <div className="mx-auto max-w-4xl">
+        {/* Top row with logo and theme toggle */}
+        <div className="flex h-14 items-center justify-between px-4 sm:px-6">
+          <Link href="/" className="font-serif text-xl font-medium text-foreground no-underline">
+            grub.fyi
+          </Link>
+          <ThemeToggle />
+        </div>
+
+        {/* Mobile tab navigation (rendered when provided) */}
+        {mobileTabBar && (
+          <div className="border-t border-border-subtle bg-muted/30 lg:hidden">{mobileTabBar}</div>
+        )}
       </div>
     </header>
   )
