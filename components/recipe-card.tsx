@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { Button, NumberField, Label, Group, Input } from 'react-aria-components'
 import { motion, AnimatePresence } from 'framer-motion'
 import type { Recipe } from '@/lib/types'
-import { CheckIcon, Lightbulb, LightbulbOff, MinusIcon, PlusIcon, ShareIcon } from 'lucide-react'
+import { Lightbulb, LightbulbOff, MinusIcon, PlusIcon } from 'lucide-react'
 import { isToday } from '@/lib/date-utils'
 
 // Convert decimal to fraction display (US only, metric uses decimals)
@@ -55,8 +55,6 @@ interface RecipeCardProps {
   recipe: Recipe
   units: 'us' | 'metric'
   onUnitsChange: (units: 'us' | 'metric') => void
-  onShare: () => void
-  shareFeedback: boolean
   /**
    * Optional date key (YYYY-MM-DD) from the recipes payload.
    * Used to show "Today" badge if recipe is from today.
@@ -64,14 +62,7 @@ interface RecipeCardProps {
   dateKey?: string
 }
 
-export function RecipeCard({
-  recipe,
-  units,
-  onUnitsChange,
-  onShare,
-  shareFeedback,
-  dateKey,
-}: RecipeCardProps) {
+export function RecipeCard({ recipe, units, onUnitsChange, dateKey }: RecipeCardProps) {
   const baseIngredients = units === 'us' ? recipe.ingredients_us : recipe.ingredients_metric
   const basePortions = recipe.portions
   const [portions, setPortions] = useState(4)
@@ -183,31 +174,6 @@ export function RecipeCard({
           >
             {recipe.description}
           </motion.p>
-
-          <div className="flex flex-wrap gap-2">
-            <Button
-              onPress={onShare}
-              className="group relative overflow-hidden rounded-lg border border-border-subtle bg-btn-secondary-bg px-4 py-2.5 text-sm font-medium text-btn-secondary-foreground outline-none ring-offset-2 ring-offset-background transition-all hover:bg-btn-secondary-hover hover:shadow-sm focus-visible:ring-2 focus-visible:ring-primary active:scale-95 sm:px-5"
-            >
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={shareFeedback ? 'copied' : 'share'}
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 10 }}
-                  transition={{ duration: 0.15 }}
-                  className="flex items-center gap-1.5"
-                >
-                  {shareFeedback ? (
-                    <CheckIcon className="size-4 text-muted-foreground shrink-0" />
-                  ) : (
-                    <ShareIcon className="size-4 text-muted-foreground shrink-0" />
-                  )}
-                  {shareFeedback ? 'Copied Link' : 'Share'}
-                </motion.span>
-              </AnimatePresence>
-            </Button>
-          </div>
         </div>
 
         {/* Ingredients - Mobile: 5th, Desktop: Left column */}
