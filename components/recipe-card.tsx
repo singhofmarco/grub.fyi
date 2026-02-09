@@ -78,7 +78,7 @@ export function RecipeCard({
   }, [wakeLock])
 
   return (
-    <article className="rounded-lg lg:border lg:border-border-subtle bg-card shadow-sm overflow-hidden">
+    <article className="rounded-lg bg-card shadow-sm overflow-hidden lg:rounded-t-none lg:border lg:border-t-0 lg:border-border-subtle">
       <div className="flex flex-col lg:grid lg:grid-cols-[1fr_1.1fr] lg:gap-10">
         {/* Image - Mobile: 1st, Desktop: Left column */}
         <motion.div

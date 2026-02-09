@@ -2,7 +2,19 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Tabs, TabList, Tab, TabPanel } from 'react-aria-components'
+import {
+  Tabs,
+  TabList,
+  Tab,
+  TabPanel,
+  Select,
+  Label,
+  Button,
+  SelectValue,
+  Popover,
+  ListBox,
+  ListBoxItem,
+} from 'react-aria-components'
 import { motion, AnimatePresence } from 'framer-motion'
 import type { MealType, Variant } from '@/lib/types'
 import type { RecipesPayload } from '@/lib/types'
@@ -113,6 +125,9 @@ export function RecipePage({ payload }: RecipePageProps) {
   })
 
   const [indicatorStyle, setIndicatorStyle] = useState({ left: 0, width: 0 })
+  const [swipeDirection, setSwipeDirection] = useState<'left' | 'right' | null>(null)
+  const [showMobileIndicator, setShowMobileIndicator] = useState(false)
+  const mobileContentRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const selectedTab = tabRefs.current[selectedMeal]
@@ -123,6 +138,40 @@ export function RecipePage({ payload }: RecipePageProps) {
       })
     }
   }, [selectedMeal])
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (mobileContentRef.current) {
+        const rect = mobileContentRef.current.getBoundingClientRect()
+        // Show indicator when recipe card starts going off screen (top is above viewport)
+        setShowMobileIndicator(rect.top < 100)
+      }
+    }
+
+    handleScroll() // Check initial state
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  const handleSwipe = useCallback(
+    (direction: 'left' | 'right') => {
+      const currentIndex = MEAL_TYPES.indexOf(selectedMeal)
+      let nextIndex: number
+
+      if (direction === 'left') {
+        // Swipe left = next meal
+        nextIndex = (currentIndex + 1) % MEAL_TYPES.length
+      } else {
+        // Swipe right = previous meal
+        nextIndex = (currentIndex - 1 + MEAL_TYPES.length) % MEAL_TYPES.length
+      }
+
+      const nextMeal = MEAL_TYPES[nextIndex]
+      setSelectedMeal(nextMeal)
+      updateUrl(nextMeal, variant)
+    },
+    [selectedMeal, variant, updateUrl]
+  )
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -188,16 +237,61 @@ export function RecipePage({ payload }: RecipePageProps) {
         </div>
       </div>
 
-      {/* Meal Tabs */}
+      {/* Mobile Meal Selector */}
+      <div className="px-4 sm:px-6 lg:hidden">
+        <Select
+          selectedKey={selectedMeal}
+          onSelectionChange={(key) => {
+            if (key) handleMealChange(key)
+          }}
+          aria-label="Select meal type"
+        >
+          <Label className="mb-2 block font-serif text-base font-medium text-foreground/80">
+            Meal Type
+          </Label>
+          <Button className="group relative flex w-full items-center justify-between gap-2 rounded-lg border border-border-subtle bg-card px-4 py-3 text-left font-serif text-base font-medium text-foreground shadow-sm outline-none ring-offset-2 ring-offset-background transition-all hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-primary">
+            <SelectValue />
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="shrink-0 text-muted-foreground transition-transform group-data-pressed:rotate-180"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </Button>
+          <Popover className="w-[--trigger-width] overflow-hidden rounded-lg border border-border-subtle bg-card shadow-lg">
+            <ListBox className="max-h-80 overflow-auto p-1 outline-none">
+              {MEAL_TYPES.map((mealType) => (
+                <ListBoxItem
+                  key={mealType}
+                  id={mealType}
+                  textValue={MEAL_LABELS[mealType]}
+                  className="cursor-pointer rounded-md px-4 py-3 font-serif text-base text-foreground outline-none transition-colors hover:bg-muted selected:bg-primary selected:text-primary-foreground focus-visible:bg-muted"
+                >
+                  {MEAL_LABELS[mealType]}
+                </ListBoxItem>
+              ))}
+            </ListBox>
+          </Popover>
+        </Select>
+      </div>
+
+      {/* Desktop Tabs - Integrated with Card */}
       <Tabs
         selectedKey={selectedMeal}
         onSelectionChange={handleMealChange}
-        className="w-full"
+        className="hidden w-full lg:block"
         aria-label="Meal type"
       >
-        <div className="px-4 sm:px-6 sticky top-14 z-20 overflow-visible bg-background/95 backdrop-blur-sm border-b border-border-subtle shadow-sm lg:relative lg:top-0 lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none lg:shadow-none">
-          <div className="relative overflow-visible">
-            <TabList className="relative flex gap-1 sm:gap-2 py-2 lg:py-0">
+        <div className="px-4 sm:px-6">
+          <div className="relative overflow-visible rounded-t-lg border border-b-0 border-border-subtle bg-card shadow-sm">
+            <TabList className="relative flex">
               {MEAL_TYPES.map((mealType) => (
                 <Tab
                   key={mealType}
@@ -205,16 +299,16 @@ export function RecipePage({ payload }: RecipePageProps) {
                   ref={(el) => {
                     tabRefs.current[mealType] = el
                   }}
-                  className="relative z-10 flex-1 cursor-pointer rounded-t-lg px-3 py-3 text-center font-serif text-sm font-medium text-muted-foreground outline-none ring-offset-2 ring-offset-background transition-colors hover:text-foreground selected:text-foreground focus-visible:ring-2 focus-visible:ring-primary sm:flex-none sm:px-6 sm:py-3 sm:text-sm"
+                  className="relative z-10 flex-1 cursor-pointer px-6 py-4 text-center font-serif text-sm font-medium text-muted-foreground outline-none ring-offset-2 ring-offset-background transition-colors first:rounded-tl-lg last:rounded-tr-lg hover:text-foreground selected:text-foreground focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <span className="relative z-10">{MEAL_LABELS[mealType]}</span>
                 </Tab>
               ))}
             </TabList>
 
-            {/* Tab indicator – same radius as card so it aligns when any tab is selected */}
+            {/* Tab indicator */}
             <motion.div
-              className="absolute top-1 h-[calc(100%-5px)] rounded-t-lg bg-card border border-b-primary border-border-subtle lg:top-0 lg:h-full lg:border-b-0"
+              className="absolute bottom-0 left-0 h-0.5 bg-primary"
               initial={false}
               animate={{
                 left: indicatorStyle.left,
@@ -226,8 +320,6 @@ export function RecipePage({ payload }: RecipePageProps) {
                 damping: 35,
               }}
             />
-
-            <div className="absolute bottom-0 left-0 right-0 h-px bg-border-subtle lg:hidden" />
           </div>
         </div>
 
@@ -235,7 +327,7 @@ export function RecipePage({ payload }: RecipePageProps) {
           <TabPanel
             key={mealType}
             id={mealType}
-            className="overflow-visible focus:outline-none px-4 sm:px-6 lg:pt-0 lg:mb-6"
+            className="overflow-visible px-4 focus:outline-none sm:px-6"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -260,6 +352,108 @@ export function RecipePage({ payload }: RecipePageProps) {
           </TabPanel>
         ))}
       </Tabs>
+
+      {/* Mobile Content */}
+      <div className="lg:hidden">
+        <div ref={mobileContentRef} className="px-4 pt-4 sm:px-6">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${selectedMeal}-${variant}`}
+              initial={{
+                opacity: 0,
+                x: swipeDirection === 'left' ? 50 : swipeDirection === 'right' ? -50 : 0,
+                y: swipeDirection ? 0 : 8,
+              }}
+              animate={{ opacity: 1, x: 0, y: 0 }}
+              exit={{
+                opacity: 0,
+                x: swipeDirection === 'left' ? -50 : swipeDirection === 'right' ? 50 : 0,
+                y: swipeDirection ? 0 : -8,
+              }}
+              transition={{
+                duration: 0.25,
+                ease: [0.23, 1, 0.32, 1],
+              }}
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.2}
+              onDragEnd={(_, info) => {
+                const threshold = 50
+                const velocity = info.velocity.x
+
+                if (Math.abs(velocity) > 500 || Math.abs(info.offset.x) > threshold) {
+                  const direction = info.offset.x > 0 ? 'right' : 'left'
+                  setSwipeDirection(direction)
+                  handleSwipe(direction)
+                }
+              }}
+              className="touch-pan-y cursor-grab active:cursor-grabbing"
+            >
+              <RecipeCard
+                recipe={payload.recipes[selectedMeal][variant]}
+                units={units}
+                onUnitsChange={setUnits}
+                onShare={copyUrl}
+                shareFeedback={shareFeedback}
+              />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Swipe Indicator Dots */}
+        <AnimatePresence>
+          {showMobileIndicator && (
+            <motion.div
+              initial={{ y: 100, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 100, opacity: 0 }}
+              transition={{
+                type: 'spring',
+                stiffness: 400,
+                damping: 30,
+              }}
+              className="sticky bottom-0 z-30 border-t border-border-subtle bg-background/95 backdrop-blur-sm shadow-[0_-4px_6px_-1px_rgb(0_0_0_/0.05)]"
+            >
+              <div className="flex items-center justify-center gap-2 px-4 py-4 sm:px-6">
+                {MEAL_TYPES.map((mealType) => (
+                  <button
+                    key={mealType}
+                    type="button"
+                    onClick={() => {
+                      setSelectedMeal(mealType)
+                      updateUrl(mealType, variant)
+                    }}
+                    className="group p-2 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                    aria-label={`Switch to ${MEAL_LABELS[mealType]}`}
+                  >
+                    <motion.div
+                      className="h-1.5 rounded-full transition-colors"
+                      animate={{
+                        width: selectedMeal === mealType ? 24 : 6,
+                        backgroundColor:
+                          selectedMeal === mealType
+                            ? 'var(--color-primary)'
+                            : 'var(--color-border-subtle)',
+                      }}
+                      whileHover={{
+                        backgroundColor:
+                          selectedMeal === mealType
+                            ? 'var(--color-primary)'
+                            : 'var(--color-border)',
+                      }}
+                      transition={{
+                        type: 'spring',
+                        stiffness: 400,
+                        damping: 30,
+                      }}
+                    />
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   )
 }
