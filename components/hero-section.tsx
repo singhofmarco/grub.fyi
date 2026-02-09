@@ -13,21 +13,24 @@ export function HeroSection() {
         className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card via-card to-accent/5 p-6 shadow-sm sm:p-8"
       >
         {/* Subtle animated background gradient */}
-        <motion.div
-          className="absolute inset-0 opacity-30"
-          animate={{
-            background: [
-              'radial-gradient(circle at 20% 50%, hsl(var(--primary) / 0.08) 0%, transparent 50%)',
-              'radial-gradient(circle at 80% 50%, hsl(var(--primary) / 0.08) 0%, transparent 50%)',
-              'radial-gradient(circle at 20% 50%, hsl(var(--primary) / 0.08) 0%, transparent 50%)',
-            ],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: 'linear',
-          }}
-        />
+        <div className="absolute inset-0 overflow-hidden opacity-30">
+          <motion.div
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 50%, var(--color-primary) 0%, transparent 50%)',
+              opacity: 0.08,
+            }}
+            animate={{
+              x: ['-30%', '30%', '-30%'],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: 'linear',
+            }}
+          />
+        </div>
 
         <div className="relative z-10">
           <div className="mb-3 flex items-center gap-2">

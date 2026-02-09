@@ -18,21 +18,25 @@ export function TastebudsCta() {
           className="relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/5 via-primary/10 to-primary/5 p-8 shadow-lg sm:p-10"
         >
           {/* Animated background */}
-          <motion.div
-            className="absolute inset-0 opacity-30"
-            animate={{
-              background: [
-                'radial-gradient(circle at 0% 0%, hsl(var(--primary) / 0.15) 0%, transparent 50%)',
-                'radial-gradient(circle at 100% 100%, hsl(var(--primary) / 0.15) 0%, transparent 50%)',
-                'radial-gradient(circle at 0% 0%, hsl(var(--primary) / 0.15) 0%, transparent 50%)',
-              ],
-            }}
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-              ease: 'linear',
-            }}
-          />
+          <div className="absolute inset-0 overflow-hidden opacity-30">
+            <motion.div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(circle at 50% 50%, var(--color-primary) 0%, transparent 50%)',
+                opacity: 0.15,
+              }}
+              animate={{
+                x: ['-40%', '40%', '-40%'],
+                y: ['-40%', '40%', '-40%'],
+              }}
+              transition={{
+                duration: 8,
+                repeat: Infinity,
+                ease: 'linear',
+              }}
+            />
+          </div>
 
           <div className="relative z-10 text-center">
             <motion.div
