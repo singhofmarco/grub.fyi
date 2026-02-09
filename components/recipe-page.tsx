@@ -128,8 +128,6 @@ interface AnimatedRecipeContentProps {
   recipe: any
   units: 'us' | 'metric'
   onUnitsChange: (units: 'us' | 'metric') => void
-  onShare: () => void
-  shareFeedback: boolean
   dateKey?: string
 }
 
@@ -139,8 +137,6 @@ function AnimatedRecipeContent({
   recipe,
   units,
   onUnitsChange,
-  onShare,
-  shareFeedback,
   dateKey,
 }: AnimatedRecipeContentProps) {
   return (
@@ -156,14 +152,7 @@ function AnimatedRecipeContent({
         }}
         style={{ willChange: 'opacity' }}
       >
-        <RecipeCard
-          recipe={recipe}
-          units={units}
-          onUnitsChange={onUnitsChange}
-          onShare={onShare}
-          shareFeedback={shareFeedback}
-          dateKey={dateKey}
-        />
+        <RecipeCard recipe={recipe} units={units} onUnitsChange={onUnitsChange} dateKey={dateKey} />
       </motion.div>
     </AnimatePresence>
   )
@@ -272,8 +261,6 @@ export function RecipePage({ payload }: RecipePageProps) {
                 recipe={payload.recipes[mealType][variant]}
                 units={units}
                 onUnitsChange={setUnits}
-                onShare={copyUrl}
-                shareFeedback={shareFeedback}
                 dateKey={payload.date}
               />
             </TabPanel>
@@ -326,8 +313,6 @@ export function RecipePage({ payload }: RecipePageProps) {
                     recipe={payload.recipes[mealType][variant]}
                     units={units}
                     onUnitsChange={setUnits}
-                    onShare={copyUrl}
-                    shareFeedback={shareFeedback}
                   />
                 </TabPanel>
               ))}
