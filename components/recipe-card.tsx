@@ -123,7 +123,7 @@ export function RecipeCard({
   }, [wakeLock])
 
   return (
-    <article className="rounded-lg bg-card shadow-sm overflow-hidden lg:rounded-t-none lg:border lg:border-t-0 lg:border-border-subtle mb-6">
+    <article className="rounded-t-lg border-x border-t border-border-subtle bg-card shadow-sm overflow-hidden lg:rounded-t-none lg:border lg:border-t-0 lg:mb-6">
       <div className="flex flex-col lg:grid lg:grid-cols-[1fr_1.1fr] lg:gap-10">
         {/* Image - Mobile: 1st, Desktop: Left column */}
         <motion.div
@@ -227,6 +227,7 @@ export function RecipeCard({
               maxValue={20}
               step={1}
               formatOptions={{ minimumFractionDigits: 0, maximumFractionDigits: 0 }}
+              aria-label="Portion scaler"
               className="flex items-center gap-2"
             >
               <Group className="relative inline-flex items-center overflow-hidden rounded-full border border-border-subtle bg-muted/30 shadow-sm">
@@ -349,7 +350,8 @@ export function RecipeCard({
               aria-pressed={units === 'us'}
             >
               <motion.div
-                className="absolute inset-0 bg-primary"
+                className="absolute inset-0"
+                style={{ backgroundColor: 'var(--color-primary)' }}
                 initial={false}
                 animate={{
                   opacity: units === 'us' ? 1 : 0,
@@ -367,7 +369,8 @@ export function RecipeCard({
               </span>
               {units !== 'us' && (
                 <motion.div
-                  className="absolute inset-0 bg-muted/30"
+                  className="absolute inset-0"
+                  style={{ backgroundColor: 'hsl(var(--muted) / 0.3)' }}
                   initial={{ opacity: 0 }}
                   whileHover={{ opacity: 1 }}
                   transition={{ duration: 0.2 }}
@@ -385,7 +388,8 @@ export function RecipeCard({
               aria-pressed={units === 'metric'}
             >
               <motion.div
-                className="absolute inset-0 bg-primary"
+                className="absolute inset-0"
+                style={{ backgroundColor: 'var(--color-primary)' }}
                 initial={false}
                 animate={{
                   opacity: units === 'metric' ? 1 : 0,
@@ -403,7 +407,8 @@ export function RecipeCard({
               </span>
               {units !== 'metric' && (
                 <motion.div
-                  className="absolute inset-0 bg-muted/30"
+                  className="absolute inset-0"
+                  style={{ backgroundColor: 'hsl(var(--muted) / 0.3)' }}
                   initial={{ opacity: 0 }}
                   whileHover={{ opacity: 1 }}
                   transition={{ duration: 0.2 }}

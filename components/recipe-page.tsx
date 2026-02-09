@@ -198,7 +198,8 @@ export function RecipePage({ payload }: RecipePageProps) {
               aria-pressed={variant === v}
             >
               <motion.div
-                className="absolute inset-0 bg-primary"
+                className="absolute inset-0"
+                style={{ backgroundColor: 'var(--color-primary)' }}
                 initial={false}
                 animate={{
                   opacity: variant === v ? 1 : 0,
@@ -227,7 +228,8 @@ export function RecipePage({ payload }: RecipePageProps) {
               </div>
               {variant !== v && (
                 <motion.div
-                  className="absolute inset-0 bg-muted/30"
+                  className="absolute inset-0"
+                  style={{ backgroundColor: 'hsl(var(--muted) / 0.3)' }}
                   initial={{ opacity: 0 }}
                   whileHover={{ opacity: 1 }}
                   transition={{ duration: 0.2 }}
@@ -297,7 +299,8 @@ export function RecipePage({ payload }: RecipePageProps) {
 
             {/* Tab indicator */}
             <motion.div
-              className="absolute bottom-0 left-0 h-0.5 bg-primary"
+              className="absolute bottom-0 left-0 h-0.5"
+              style={{ backgroundColor: 'var(--color-primary)' }}
               initial={false}
               animate={{
                 left: indicatorStyle.left,
@@ -389,10 +392,62 @@ export function RecipePage({ payload }: RecipePageProps) {
           </AnimatePresence>
         </div>
 
-        {/* Swipe Indicator Dots */}
-        <AnimatePresence>
-          {showMobileIndicator && (
+        {/* Swipe Indicator Dots - Always visible, positioned differently based on scroll */}
+        <AnimatePresence mode="wait">
+          {!showMobileIndicator ? (
+            // Connected to card when not scrolled
             <motion.div
+              key="static-indicator"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="px-4 sm:px-6"
+            >
+              <div className="rounded-b-lg border-x border-b border-border-subtle bg-card">
+                <div className="flex items-center justify-center gap-3 px-4 py-4 sm:px-6">
+                  {MEAL_TYPES.map((mealType) => (
+                    <button
+                      key={mealType}
+                      type="button"
+                      onClick={() => {
+                        setSelectedMeal(mealType)
+                        updateUrl(mealType, variant)
+                      }}
+                      className="group flex items-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-full px-2.5 py-1.5 transition-colors hover:bg-muted/50"
+                      aria-label={`Switch to ${MEAL_LABELS[mealType]}`}
+                    >
+                      <motion.div
+                        className="h-1.5 rounded-full transition-colors"
+                        animate={{
+                          width: selectedMeal === mealType ? 6 : 6,
+                          backgroundColor:
+                            selectedMeal === mealType
+                              ? 'var(--color-primary)'
+                              : 'var(--color-border-subtle)',
+                        }}
+                        transition={{
+                          type: 'spring',
+                          stiffness: 400,
+                          damping: 30,
+                        }}
+                      />
+                      <span
+                        className={`text-xs font-medium transition-colors ${
+                          selectedMeal === mealType ? 'text-primary' : 'text-muted-foreground'
+                        }`}
+                      >
+                        {MEAL_LABELS[mealType]}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          ) : (
+            // Sticky overlay when scrolled
+            <motion.div
+              key="overlay-indicator"
               initial={{ y: 100, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 100, opacity: 0 }}
@@ -403,7 +458,7 @@ export function RecipePage({ payload }: RecipePageProps) {
               }}
               className="sticky bottom-0 z-30 border-t border-border-subtle bg-background/95 backdrop-blur-sm shadow-[0_-4px_6px_-1px_rgb(0_0_0_/0.05)]"
             >
-              <div className="flex items-center justify-center gap-2 px-4 py-4 sm:px-6">
+              <div className="flex items-center justify-center gap-3 px-4 py-4 sm:px-6">
                 {MEAL_TYPES.map((mealType) => (
                   <button
                     key={mealType}
@@ -412,23 +467,17 @@ export function RecipePage({ payload }: RecipePageProps) {
                       setSelectedMeal(mealType)
                       updateUrl(mealType, variant)
                     }}
-                    className="group p-2 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                    className="group flex items-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-full px-2.5 py-1.5 transition-colors hover:bg-muted/50"
                     aria-label={`Switch to ${MEAL_LABELS[mealType]}`}
                   >
                     <motion.div
                       className="h-1.5 rounded-full transition-colors"
                       animate={{
-                        width: selectedMeal === mealType ? 24 : 6,
+                        width: selectedMeal === mealType ? 6 : 6,
                         backgroundColor:
                           selectedMeal === mealType
                             ? 'var(--color-primary)'
                             : 'var(--color-border-subtle)',
-                      }}
-                      whileHover={{
-                        backgroundColor:
-                          selectedMeal === mealType
-                            ? 'var(--color-primary)'
-                            : 'var(--color-border)',
                       }}
                       transition={{
                         type: 'spring',
@@ -436,6 +485,13 @@ export function RecipePage({ payload }: RecipePageProps) {
                         damping: 30,
                       }}
                     />
+                    <span
+                      className={`text-xs font-medium transition-colors ${
+                        selectedMeal === mealType ? 'text-primary' : 'text-muted-foreground'
+                      }`}
+                    >
+                      {MEAL_LABELS[mealType]}
+                    </span>
                   </button>
                 ))}
               </div>
