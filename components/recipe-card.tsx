@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { Button, NumberField, Label, Group, Input } from 'react-aria-components'
 import { motion, AnimatePresence } from 'framer-motion'
 import type { Recipe } from '@/lib/types'
+import { CheckIcon, Lightbulb, LightbulbOff, MinusIcon, PlusIcon, ShareIcon } from 'lucide-react'
 
 interface RecipeCardProps {
   recipe: Recipe
@@ -123,25 +124,8 @@ export function RecipeCard({
           <div className="flex flex-wrap gap-2">
             <Button
               onPress={onShare}
-              className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-lg border border-border-subtle bg-btn-secondary-bg px-4 py-2.5 text-sm font-medium text-btn-secondary-foreground outline-none ring-offset-2 ring-offset-background transition-all hover:bg-btn-secondary-hover hover:shadow-sm focus-visible:ring-2 focus-visible:ring-primary active:scale-95 sm:px-5"
+              className="group relative overflow-hidden rounded-lg border border-border-subtle bg-btn-secondary-bg px-4 py-2.5 text-sm font-medium text-btn-secondary-foreground outline-none ring-offset-2 ring-offset-background transition-all hover:bg-btn-secondary-hover hover:shadow-sm focus-visible:ring-2 focus-visible:ring-primary active:scale-95 sm:px-5"
             >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="shrink-0"
-              >
-                <circle cx="18" cy="5" r="3" />
-                <circle cx="6" cy="12" r="3" />
-                <circle cx="18" cy="19" r="3" />
-                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-              </svg>
               <AnimatePresence mode="wait">
                 <motion.span
                   key={shareFeedback ? 'copied' : 'share'}
@@ -149,8 +133,14 @@ export function RecipeCard({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                   transition={{ duration: 0.15 }}
+                  className="flex items-center gap-1.5"
                 >
-                  {shareFeedback ? 'Copied!' : 'Share'}
+                  {shareFeedback ? (
+                    <CheckIcon className="size-4 text-muted-foreground shrink-0" />
+                  ) : (
+                    <ShareIcon className="size-4 text-muted-foreground shrink-0" />
+                  )}
+                  {shareFeedback ? 'Copied Link' : 'Share'}
                 </motion.span>
               </AnimatePresence>
             </Button>
@@ -188,34 +178,14 @@ export function RecipeCard({
                   slot="decrement"
                   className="h-9 px-3 text-foreground outline-none transition-colors hover:bg-muted focus-visible:bg-muted active:scale-95 sm:h-10 sm:px-3.5"
                 >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                  >
-                    <path d="M5 12h14" />
-                  </svg>
+                  <MinusIcon className="size-4 text-muted-foreground shrink-0" />
                 </Button>
                 <Input className="w-14 border-x border-border-subtle bg-card px-2 py-2 text-center text-sm font-medium tabular-nums text-foreground outline-none sm:w-16" />
                 <Button
                   slot="increment"
                   className="h-9 px-3 text-foreground outline-none transition-colors hover:bg-muted focus-visible:bg-muted active:scale-95 sm:h-10 sm:px-3.5"
                 >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                  >
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
+                  <PlusIcon className="size-4 text-muted-foreground shrink-0" />
                 </Button>
               </Group>
             </NumberField>
@@ -272,39 +242,11 @@ export function RecipeCard({
                   : 'var(--color-btn-secondary-foreground)',
               }}
             >
-              <motion.svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="shrink-0 sm:h-4 sm:w-4"
-                aria-hidden
-                animate={{ rotate: isScreenLocked ? 0 : 0 }}
-                transition={{ duration: 0.3 }}
-              >
-                {isScreenLocked ? (
-                  <>
-                    <circle cx="12" cy="12" r="5" fill="currentColor" opacity="0.2" />
-                    <circle cx="12" cy="12" r="5" />
-                  </>
-                ) : (
-                  <>
-                    <circle cx="12" cy="12" r="5" />
-                    <line x1="12" y1="1" x2="12" y2="3" />
-                    <line x1="12" y1="21" x2="12" y2="23" />
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                    <line x1="1" y1="12" x2="3" y2="12" />
-                    <line x1="21" y1="12" x2="23" y2="12" />
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-                  </>
-                )}
-              </motion.svg>
+              {isScreenLocked ? (
+                <Lightbulb className="size-4 text-primary-foreground fill-amber-400 shrink-0" />
+              ) : (
+                <LightbulbOff className="size-4 text-muted-foreground shrink-0" />
+              )}
               <span>{isScreenLocked ? 'Screen On' : 'Keep screen on'}</span>
             </Button>
           </div>

@@ -20,6 +20,7 @@ import type { MealType, Variant } from '@/lib/types'
 import type { RecipesPayload } from '@/lib/types'
 import { MEAL_TYPES, VARIANTS } from '@/lib/types'
 import { RecipeCard } from './recipe-card'
+import { ChevronDownIcon } from 'lucide-react'
 
 const MEAL_LABELS: Record<MealType, string> = {
   breakfast: 'Breakfast',
@@ -251,19 +252,7 @@ export function RecipePage({ payload }: RecipePageProps) {
           </Label>
           <Button className="group relative flex w-full items-center justify-between gap-2 rounded-lg border border-border-subtle bg-card px-4 py-3 text-left font-serif text-base font-medium text-foreground shadow-sm outline-none ring-offset-2 ring-offset-background transition-all hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-primary">
             <SelectValue />
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="shrink-0 text-muted-foreground transition-transform group-data-pressed:rotate-180"
-            >
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
+            <ChevronDownIcon className="size-4 text-muted-foreground shrink-0" />
           </Button>
           <Popover className="w-[--trigger-width] overflow-hidden rounded-lg border border-border-subtle bg-card shadow-lg">
             <ListBox className="max-h-80 overflow-auto p-1 outline-none">
