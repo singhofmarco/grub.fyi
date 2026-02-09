@@ -5,6 +5,7 @@ import { Button, NumberField, Label, Group, Input } from 'react-aria-components'
 import { motion, AnimatePresence } from 'framer-motion'
 import type { Recipe } from '@/lib/types'
 import { CheckIcon, Lightbulb, LightbulbOff, MinusIcon, PlusIcon, ShareIcon } from 'lucide-react'
+import { isToday } from '@/lib/date-utils'
 
 // Convert decimal to fraction display (US only, metric uses decimals)
 function formatQuantity(quantity: string, useMetric: boolean): string {
@@ -56,6 +57,11 @@ interface RecipeCardProps {
   onUnitsChange: (units: 'us' | 'metric') => void
   onShare: () => void
   shareFeedback: boolean
+  /**
+   * Optional date key (YYYY-MM-DD) from the recipes payload.
+   * Used to show "Today" badge if recipe is from today.
+   */
+  dateKey?: string
 }
 
 export function RecipeCard({
@@ -64,6 +70,7 @@ export function RecipeCard({
   onUnitsChange,
   onShare,
   shareFeedback,
+  dateKey,
 }: RecipeCardProps) {
   const baseIngredients = units === 'us' ? recipe.ingredients_us : recipe.ingredients_metric
   const basePortions = recipe.portions
@@ -147,14 +154,26 @@ export function RecipeCard({
 
         {/* Title, Description, Share - Mobile: 2nd-4th, Desktop: Right column top */}
         <div className="order-2 flex flex-col gap-4 px-4 pt-4 sm:px-6 sm:pt-6 lg:order-2 lg:px-0 lg:pr-6 lg:pt-6 lg:pb-4">
-          <motion.h1
-            className="font-serif text-2xl font-semibold leading-tight text-foreground sm:text-3xl lg:text-3xl"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: 0.1, ease: [0.23, 1, 0.32, 1] }}
-          >
-            {recipe.title}
-          </motion.h1>
+          <div className="flex items-start justify-between gap-3">
+            <motion.h1
+              className="font-serif text-2xl font-semibold leading-tight text-foreground sm:text-3xl lg:text-3xl"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.1, ease: [0.23, 1, 0.32, 1] }}
+            >
+              {recipe.title}
+            </motion.h1>
+            {dateKey && isToday(dateKey) && (
+              <motion.span
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.3, delay: 0.2 }}
+                className="shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary"
+              >
+                Today
+              </motion.span>
+            )}
+          </div>
 
           <motion.p
             className="text-sm leading-relaxed text-muted-foreground sm:text-base"

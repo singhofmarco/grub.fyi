@@ -2,8 +2,18 @@
 
 import { motion } from 'framer-motion'
 import { ChefHat, Leaf, RefreshCw, Sparkles } from 'lucide-react'
+import { CurrentDay } from './current-day'
+import { CountdownTimer } from './countdown-timer'
 
-export function HeroSection() {
+interface HeroSectionProps {
+  /**
+   * Optional date key (YYYY-MM-DD) from the recipes payload.
+   * If provided, will show whether recipes are from today or yesterday.
+   */
+  dateKey?: string
+}
+
+export function HeroSection({ dateKey }: HeroSectionProps) {
   return (
     <section className="mx-auto max-w-4xl px-4 pt-6 pb-4 sm:px-6 sm:pt-8 sm:pb-6">
       <motion.div
@@ -33,6 +43,11 @@ export function HeroSection() {
         </div>
 
         <div className="relative z-10">
+          {/* Date display at the top */}
+          <div className="mb-4">
+            <CurrentDay dateKey={dateKey} />
+          </div>
+
           <div className="mb-3 flex items-center gap-2">
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
@@ -49,9 +64,14 @@ export function HeroSection() {
 
           <p className="mb-4 text-sm leading-relaxed text-muted-foreground sm:text-base sm:leading-relaxed">
             Can&apos;t decide what to cook? Fresh recipes delivered every day—breakfast, lunch,
-            dinner, and snacks. Come back daily for new ideas that spark your creativity in the
-            kitchen.
+            dinner, and snacks. These recipes refresh daily, so check back tomorrow for new
+            inspiration.
           </p>
+
+          {/* Countdown timer */}
+          <div className="mb-4">
+            <CountdownTimer dateKey={dateKey} />
+          </div>
 
           <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground sm:text-sm">
             <div className="flex items-center gap-1.5">
