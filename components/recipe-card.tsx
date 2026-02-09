@@ -238,7 +238,11 @@ export function RecipeCard({
                   <MinusIcon className="size-3.5 text-muted-foreground shrink-0 sm:size-4" />
                 </Button>
                 <div className="flex items-center gap-1.5 px-3 sm:px-3.5">
-                  <Input className="w-7 bg-transparent px-0 py-1 text-center text-sm font-semibold tabular-nums text-foreground outline-none sm:w-8" />
+                  <Input
+                    disabled
+                    className="w-7 bg-transparent px-0 py-1 text-center text-sm font-semibold text-foreground outline-none sm:w-8"
+                    suppressHydrationWarning
+                  />
                   <span className="text-xs font-medium text-muted-foreground">portions</span>
                 </div>
                 <Button
