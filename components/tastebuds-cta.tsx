@@ -1,13 +1,13 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Bot, Zap, Target, Globe, ChefHat } from 'lucide-react'
-import { EmailSignupForm } from './email-signup-form'
+import { Bot, Zap, Target, Globe, ChefHat, ArrowRight } from 'lucide-react'
 import { TASTEBUDS_URL } from '@/lib/constants'
+import { Link } from 'react-aria-components'
 
 export function TastebudsCta() {
   return (
-    <footer className="lg:border-t lg:border-border bg-gradient-to-b from-muted/30 to-muted/50">
+    <footer className="lg:border-t lg:border-border bg-linear-to-b from-muted/30 to-muted/50">
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
         {/* Main CTA Card */}
         <motion.div
@@ -15,7 +15,7 @@ export function TastebudsCta() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-          className="relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/5 via-primary/10 to-primary/5 p-8 shadow-lg sm:p-10"
+          className="relative overflow-hidden rounded-2xl border border-primary/20 bg-linear-to-br from-primary/5 via-primary/10 to-primary/5 p-8 shadow-lg sm:p-10"
         >
           {/* Animated background */}
           <div className="absolute inset-0 overflow-hidden opacity-30">
@@ -65,11 +65,25 @@ export function TastebudsCta() {
                 Tastebuds AI
               </a>{' '}
               lets you generate any recipe you can imagine. Customize ingredients, dietary
-              preferences, cooking time, and more. Coming soon.
+              preferences, cooking time, and more.
             </p>
 
             <div className="mx-auto max-w-md">
-              <EmailSignupForm />
+              <Link
+                href={TASTEBUDS_URL}
+                className={`
+                  inline-flex items-center justify-center gap-2 rounded-lg bg-primary 
+                  font-semibold text-primary-foreground shadow-lg shadow-primary/20 
+                  transition-all
+                  hover:shadow-xl hover:shadow-primary/30 hover:scale-[1.02]
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
+                  disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100
+                  px-6 py-3
+                `}
+              >
+                <span>Check it out</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs text-muted-foreground">

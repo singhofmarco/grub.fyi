@@ -2,9 +2,6 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, Lora, Roboto_Mono } from 'next/font/google'
 import './globals.css'
 import { ThemeScript } from '@/components/theme-script'
-import { Header } from '@/components/header'
-import { HeroSection } from '@/components/hero-section'
-import { TastebudsBanner } from '@/components/tastebuds-banner'
 import { TastebudsCta } from '@/components/tastebuds-cta'
 import { Analytics } from '@vercel/analytics/react'
 
@@ -49,7 +46,6 @@ export default function RootLayout({
         <ThemeScript />
       </head>
       <body className={`antialiased min-h-screen flex flex-col bg-background text-foreground`}>
-        <TastebudsBanner />
         <main className="flex-1">{children}</main>
         <TastebudsCta />
         <Analytics />
