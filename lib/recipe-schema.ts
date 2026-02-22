@@ -61,32 +61,13 @@ export function buildRecipeStructuredData(payload: RecipesPayload): object[] {
 }
 
 /**
- * Build ItemList JSON-LD that references all daily recipes (for discovery).
- */
-export function buildItemListStructuredData(payload: RecipesPayload): object {
-  const recipes = buildRecipeStructuredData(payload)
-  return {
-    '@type': 'ItemList',
-    name: `Daily recipes for ${payload.date}`,
-    description: `AI-generated daily recipes for breakfast, lunch, dinner, and snack. ${payload.date}.`,
-    numberOfItems: recipes.length,
-    itemListElement: recipes.map((recipe, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      item: recipe,
-    })),
-  }
-}
-
-/**
- * Build a single JSON-LD graph for the page: ItemList + all Recipe entities.
+ * Build JSON-LD for the page: only the day's Recipe entities (no ItemList).
  * Use this in a single script tag for optimal SEO.
  */
 export function buildRecipePageStructuredData(payload: RecipesPayload): object {
   const recipes = buildRecipeStructuredData(payload)
-  const itemList = buildItemListStructuredData(payload)
   return {
     '@context': 'https://schema.org',
-    '@graph': [itemList, ...recipes],
+    '@graph': recipes,
   }
 }
