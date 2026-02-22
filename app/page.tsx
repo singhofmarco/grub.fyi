@@ -1,8 +1,51 @@
 import { Suspense } from 'react'
+import type { Metadata } from 'next'
 import { getRecipesForToday } from '@/lib/blob'
+import { buildRecipePageStructuredData } from '@/lib/recipe-schema'
+import { getBaseUrl } from '@/lib/site'
 import { RecipePage } from '@/components/recipe-page'
 
 export const revalidate = 86400
+
+const SITE_NAME = 'grub.fyi'
+const DEFAULT_DESCRIPTION =
+  'AI-generated daily recipes for breakfast, lunch, dinner, and snack. Vegetarian and vegan options. From the makers of Tastebuds AI.'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const payload = await getRecipesForToday()
+  const baseUrl = getBaseUrl()
+  const title = `${SITE_NAME} — Daily recipes`
+  const description = payload
+    ? `Today's recipes (${payload.date}): breakfast, lunch, dinner & snack. Classic, vegetarian & vegan. ${DEFAULT_DESCRIPTION}`
+    : DEFAULT_DESCRIPTION
+  const ogImage = payload?.recipes?.breakfast?.default?.image_url ?? `${baseUrl}/opengraph.png`
+
+  return {
+    title,
+    description,
+    metadataBase: new URL(baseUrl),
+    alternates: { canonical: baseUrl },
+    openGraph: {
+      type: 'website',
+      locale: 'en',
+      url: baseUrl,
+      siteName: SITE_NAME,
+      title,
+      description,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: 'grub.fyi daily recipes' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [ogImage],
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+  }
+}
 
 function RecipePageFallback() {
   return (
@@ -34,9 +77,17 @@ export default async function Home() {
       </div>
     )
   }
+  const structuredData = buildRecipePageStructuredData(payload)
+
   return (
-    <Suspense fallback={<RecipePageFallback />}>
-      <RecipePage payload={payload} />
-    </Suspense>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <Suspense fallback={<RecipePageFallback />}>
+        <RecipePage payload={payload} />
+      </Suspense>
+    </>
   )
 }
