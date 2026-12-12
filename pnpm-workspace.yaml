@@ -2,3 +2,7 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+
+overrides:
+  # @vercel/cli-config pins zod 4.1.11, which has a high-severity memory-exhaustion advisory fixed in 4.6.6
+  '@vercel/cli-config>zod': ^4.6.6

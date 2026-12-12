@@ -20,38 +20,37 @@
     ]
   },
   "dependencies": {
-    "@ai-sdk/openai": "^3.0.64",
+    "@ai-sdk/openai": "^3.0.148",
     "@vercel/analytics": "^1.6.1",
-    "@vercel/blob": "^2.3.3",
-    "ai": "^6.0.184",
-    "framer-motion": "^12.38.0",
+    "@vercel/blob": "^2.9.0",
+    "ai": "^6.0.346",
+    "framer-motion": "^12.43.0",
     "lucide-react": "^0.563.0",
-    "next": "16.2.6",
-    "react": "19.2.6",
-    "react-aria-components": "^1.17.0",
-    "react-dom": "19.2.6",
-    "resend": "^6.12.3",
-    "sharp": "^0.34.5",
-    "zod": "^4.4.3"
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-aria-components": "^1.23.0",
+    "react-dom": "19.3.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.5",
-    "@tailwindcss/postcss": "^4.3.0",
-    "@types/node": "^20.19.41",
-    "@types/react": "19.2.13",
-    "@types/react-dom": "19.2.3",
+    "@eslint/eslintrc": "^3.3.7",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^20.19.43",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "babel-plugin-react-compiler": "^1.0.0",
-    "eslint": "^9.39.4",
-    "eslint-config-next": "16.2.6",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.1",
     "husky": "^9.1.7",
     "lint-staged": "^15.5.2",
-    "prettier": "^3.8.3",
-    "tailwindcss": "^4.3.0",
+    "prettier": "^3.10.2",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
-    "vitest": "^4.1.6"
+    "vitest": "^4.1.12"
   },
   "overrides": {
-    "@types/react": "19.2.13",
-    "@types/react-dom": "19.2.3"
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0"
   }
 }
