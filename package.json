@@ -11,6 +11,8 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "demo:export": "tsx --env-file-if-exists=.env.local scripts/demo-data.ts export",
+    "demo:generate": "tsx --env-file-if-exists=.env.local scripts/demo-data.ts generate",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -46,6 +48,7 @@
     "lint-staged": "^15.5.2",
     "prettier": "^3.10.2",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12"
   },

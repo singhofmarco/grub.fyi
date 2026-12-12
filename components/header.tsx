@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { Button } from 'react-aria-components'
 import type { ReactNode } from 'react'
 import { formatShortDate } from '@/lib/date-utils'
+import { isDemoMode } from '@/lib/demo-mode'
 
 function getTheme(): 'light' | 'dark' {
   if (typeof document === 'undefined') return 'light'
@@ -36,7 +37,7 @@ export function Header({ mobileTabBar }: HeaderProps) {
             grub.fyi
           </Link>
           <div className="flex items-center gap-4">
-            <CompactDate />
+            {!isDemoMode() && <CompactDate />}
             <ThemeToggle />
           </div>
         </div>

@@ -2,8 +2,9 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, Lora, Roboto_Mono } from 'next/font/google'
 import './globals.css'
 import { getBaseUrl } from '@/lib/site'
+import { getRobots } from '@/lib/demo-mode'
 import { ThemeScript } from '@/components/theme-script'
-import { TastebudsCta } from '@/components/tastebuds-cta'
+import { Footer } from '@/components/footer'
 import { Analytics } from '@vercel/analytics/react'
 
 const inter = Inter({
@@ -23,7 +24,7 @@ const robotoMono = Roboto_Mono({
 
 const SITE_NAME = 'grub.fyi'
 const DEFAULT_DESCRIPTION =
-  'AI-generated daily recipes for breakfast, lunch, dinner, and snack. Vegetarian and vegan options. From the makers of Tastebuds AI.'
+  'AI-generated daily recipes for breakfast, lunch, dinner, and snack. Vegetarian and vegan options.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     title: `${SITE_NAME} — Daily recipes`,
     description: DEFAULT_DESCRIPTION,
   },
-  robots: { index: true, follow: true },
+  robots: getRobots(),
 }
 
 export const viewport: Viewport = {
@@ -65,7 +66,7 @@ export default function RootLayout({
       </head>
       <body className={`antialiased min-h-screen flex flex-col bg-background text-foreground`}>
         <main className="flex-1">{children}</main>
-        <TastebudsCta />
+        <Footer />
         <Analytics />
       </body>
     </html>

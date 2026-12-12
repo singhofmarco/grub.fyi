@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import type { Recipe } from '@/lib/types'
 import { Lightbulb, LightbulbOff, MinusIcon, PlusIcon } from 'lucide-react'
 import { isToday } from '@/lib/date-utils'
+import { isDemoMode } from '@/lib/demo-mode'
 
 // Convert decimal to fraction display (US only, metric uses decimals)
 function formatQuantity(quantity: string, useMetric: boolean): string {
@@ -154,7 +155,7 @@ export function RecipeCard({ recipe, units, onUnitsChange, dateKey }: RecipeCard
             >
               {recipe.title}
             </motion.h1>
-            {dateKey && isToday(dateKey) && (
+            {dateKey && isToday(dateKey) && !isDemoMode() && (
               <motion.span
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}

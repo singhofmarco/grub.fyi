@@ -73,6 +73,19 @@ describe('GET /api/cron/generate-recipes', () => {
     process.env = originalEnv
   })
 
+  it('returns 404 in demo mode without generating anything', async () => {
+    process.env.NEXT_PUBLIC_DEMO_MODE = 'true'
+    process.env.CRON_SECRET = CRON_SECRET
+    const request = new Request('http://localhost:3000/api/cron/generate-recipes', {
+      headers: { authorization: `Bearer ${CRON_SECRET}` },
+    })
+    const response = await GET(request)
+    expect(response.status).toBe(404)
+    expect(generateAllRecipes).not.toHaveBeenCalled()
+    expect(generateAndOptimizeRecipeImage).not.toHaveBeenCalled()
+    expect(uploadRecipes).not.toHaveBeenCalled()
+  })
+
   it('returns 401 without Authorization header', async () => {
     const request = new Request('http://localhost:3000/api/cron/generate-recipes')
     const response = await GET(request)
