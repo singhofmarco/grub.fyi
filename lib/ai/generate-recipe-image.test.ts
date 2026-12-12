@@ -29,10 +29,7 @@ describe('generateAndOptimizeRecipeImage', () => {
   it('builds prompt with title and ingredients', async () => {
     const result = await generateAndOptimizeRecipeImage({
       title: 'Avocado Toast',
-      ingredients: [
-        { name: 'Sourdough', quantity: '2', unit: 'slices' },
-        { name: 'Avocado', quantity: '1', unit: 'ripe' },
-      ],
+      ingredients: [{ name: 'Sourdough' }, { name: 'Avocado' }],
     })
 
     expect(generateImage).toHaveBeenCalledTimes(1)
@@ -59,11 +56,7 @@ describe('generateAndOptimizeRecipeImage', () => {
   it('includes all ingredient names in prompt', async () => {
     await generateAndOptimizeRecipeImage({
       title: 'Pasta',
-      ingredients: [
-        { name: 'Spaghetti', quantity: '200', unit: 'g' },
-        { name: 'Tomato', quantity: '2', unit: 'cups' },
-        { name: 'Basil', quantity: '1', unit: 'bunch' },
-      ],
+      ingredients: [{ name: 'Spaghetti' }, { name: 'Tomato' }, { name: 'Basil' }],
     })
 
     const call = vi.mocked(generateImage).mock.calls[0][0]
@@ -77,7 +70,7 @@ describe('generateAndOptimizeRecipeImage', () => {
   it('returns buffer from sharp optimization', async () => {
     const result = await generateAndOptimizeRecipeImage({
       title: 'Test',
-      ingredients: [{ name: 'Egg', quantity: '1', unit: '' }],
+      ingredients: [{ name: 'Egg' }],
     })
 
     expect(Buffer.isBuffer(result)).toBe(true)
