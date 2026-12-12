@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# grub.fyi
 
-## Getting Started
+[![Test](https://github.com/singhofmarco/grub.fyi/actions/workflows/test.yml/badge.svg)](https://github.com/singhofmarco/grub.fyi/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-First, run the development server:
+A new set of AI-generated recipes every day: breakfast, lunch, dinner and a snack, each in a classic, vegetarian and vegan version. Ingredients switch between US and metric units.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+The whole site is one statically rendered page. It has no database and no user accounts, and its hosting costs come mostly from generating twelve images a day.
+
+## How it works
+
+```mermaid
+flowchart LR
+  Cron["Vercel Cron<br/>daily, 05:00 UTC"] --> Route["GET /api/cron/generate-recipes"]
+  Route -->|"1 structured-output call"| LLM["GPT-4o<br/>12 recipes, Zod schema"]
+  Route -->|"12 calls"| Img["gpt-image-1.5"]
+  Img --> Sharp["Sharp<br/>800×800 WebP"]
+  Sharp --> Blob[("Vercel Blob")]
+  LLM --> Blob
+  Page["app/page.tsx<br/>ISR, revalidate 24h"] -->|"recipes-YYYY-MM-DD.json"| Blob
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. **Generate.** A daily Vercel Cron job calls the generation route. It asks GPT-4o for all twelve recipes in one request, using the AI SDK's structured output with a Zod schema ([`lib/ai/recipe-schema.ts`](lib/ai/recipe-schema.ts)), so the response is typed and validated rather than parsed from free text.
+2. **Illustrate.** For each recipe, the route generates a photo from its title and ingredients, then uses Sharp to resize it and convert it to WebP before upload ([`lib/ai/generate-recipe-image.ts`](lib/ai/generate-recipe-image.ts)). The page serves these files directly, without Next.js image optimization.
+3. **Store.** The recipes go to Vercel Blob as one date-keyed JSON file (`recipes-YYYY-MM-DD.json`), and the images go under `images/YYYY-MM-DD/`. Storage is append-only, so every past day stays available.
+4. **Serve.** The home page is rendered statically and revalidated once a day. It reads today's file and falls back to yesterday's until the cron job has run.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Design decisions
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **No database.** A day's data is written once and read many times, so a JSON file in object storage behind a CDN is enough.
+- **Idempotent cron.** The route checks whether today's file already exists before calling any model, so a retried or duplicated cron run costs nothing ([`route.ts`](app/api/cron/generate-recipes/route.ts)).
+- **One model call for the text.** Generating all twelve recipes together lets the model vary them across the day and avoid repeats, which separate calls could not.
+- **Authenticated endpoint.** The cron route requires `Authorization: Bearer $CRON_SECRET`, checked in constant time ([`lib/cron-auth.ts`](lib/cron-auth.ts)).
+- **SEO.** Each recipe is published as schema.org `Recipe` JSON-LD with diet markers for vegetarian and vegan variants ([`lib/recipe-schema.ts`](lib/recipe-schema.ts)).
+- **Accessible UI.** Tabs and toggles are built on [React Aria Components](https://react-spectrum.adobe.com/react-aria/). The default tab follows the visitor's local time of day, and the selected meal is kept in the URL (`?meal=dinner`) so links open the right tab.
 
-## Learn More
+## Tech stack
 
-To learn more about Next.js, take a look at the following resources:
+Next.js 16 (App Router, React Compiler) · React 19 · TypeScript · Tailwind CSS 4 · Vercel AI SDK · OpenAI · Zod · Sharp · Vercel Blob · Vitest · ESLint · Prettier · Husky
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Getting started
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Requires Node.js 24 (see `.nvmrc`) and pnpm.
 
-## Deploy on Vercel
+```bash
+pnpm install
+cp .env.example .env.local
+pnpm dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Variable                | Used for                                   |
+| ----------------------- | ------------------------------------------ |
+| `OPENAI_API_KEY`        | Generating recipes and images              |
+| `BLOB_READ_WRITE_TOKEN` | Reading and writing recipes in Vercel Blob |
+| `CRON_SECRET`           | Authorizing calls to the generation route  |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+In development the page reads recipes from a local file, `data/recipes-YYYY-MM-DD.json` (git-ignored), instead of from Blob. To run the site locally, save a day's JSON there in the shape of `RecipesPayload` in [`lib/types.ts`](lib/types.ts).
+
+To trigger generation by hand (this calls OpenAI and writes to Blob):
+
+```bash
+curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/cron/generate-recipes
+```
+
+## Scripts
+
+| Command             | What it does                   |
+| ------------------- | ------------------------------ |
+| `pnpm dev`          | Start the dev server           |
+| `pnpm build`        | Production build               |
+| `pnpm test`         | Run the Vitest suite           |
+| `pnpm lint`         | ESLint                         |
+| `pnpm format:check` | Check formatting with Prettier |
+
+## Project structure
+
+```
+app/
+  api/cron/generate-recipes/   Daily generation route (+ tests)
+  page.tsx                     The single, statically rendered page
+components/                    Recipe page, recipe card, header, countdown
+lib/
+  ai/                          Recipe and image generation, Zod schemas
+  blob.ts                      Vercel Blob read/write helpers
+  cron-auth.ts                 Bearer-token check for the cron route
+  recipe-schema.ts             schema.org JSON-LD
+plans/base.plan.md             Original design plan
+```
+
+## License
+
+[MIT](LICENSE) © Marco Singhof
