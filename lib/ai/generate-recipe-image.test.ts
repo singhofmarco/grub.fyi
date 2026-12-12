@@ -1,5 +1,9 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { generateAndOptimizeRecipeImage } from './generate-recipe-image'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import {
+  DEFAULT_IMAGE_MODEL,
+  generateAndOptimizeRecipeImage,
+  getImageModelId,
+} from './generate-recipe-image'
 
 const mockImageUint8 = new Uint8Array([0x89, 0x50, 0x4e, 0x47])
 const mockOptimizedBuffer = Buffer.from('optimized-webp')
@@ -75,5 +79,25 @@ describe('generateAndOptimizeRecipeImage', () => {
 
     expect(Buffer.isBuffer(result)).toBe(true)
     expect(result).toEqual(mockOptimizedBuffer)
+  })
+})
+
+describe('getImageModelId', () => {
+  const original = process.env.OPENAI_IMAGE_MODEL
+
+  afterEach(() => {
+    if (original === undefined) delete process.env.OPENAI_IMAGE_MODEL
+    else process.env.OPENAI_IMAGE_MODEL = original
+  })
+
+  it('defaults to gpt-image-2', () => {
+    delete process.env.OPENAI_IMAGE_MODEL
+    expect(getImageModelId()).toBe(DEFAULT_IMAGE_MODEL)
+    expect(DEFAULT_IMAGE_MODEL).toBe('gpt-image-2')
+  })
+
+  it('uses OPENAI_IMAGE_MODEL when set', () => {
+    process.env.OPENAI_IMAGE_MODEL = 'gpt-image-2.6-flare'
+    expect(getImageModelId()).toBe('gpt-image-2.6-flare')
   })
 })

@@ -1,0 +1,1033 @@
+{
+  "date": "2026-12-12",
+  "recipes": {
+    "breakfast": {
+      "default": {
+        "title": "Zesty Shakshuka",
+        "description": "Savor the rich flavors of North Africa with this hearty tomato and poached egg dish, perfect for a warming start to your day.",
+        "image_url": "/demo/images/breakfast-default.webp",
+        "ingredients_us": [
+          {
+            "name": "olive oil",
+            "quantity": "2",
+            "unit": "tbsp"
+          },
+          {
+            "name": "onion",
+            "quantity": "1",
+            "unit": "pieces"
+          },
+          {
+            "name": "red bell pepper",
+            "quantity": "1",
+            "unit": "pieces"
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves"
+          },
+          {
+            "name": "canned tomatoes",
+            "quantity": "28",
+            "unit": "oz"
+          },
+          {
+            "name": "cumin",
+            "quantity": "1",
+            "unit": "tsp"
+          },
+          {
+            "name": "paprika",
+            "quantity": "1",
+            "unit": "tsp"
+          },
+          {
+            "name": "eggs",
+            "quantity": "4",
+            "unit": "pieces"
+          },
+          {
+            "name": "cilantro",
+            "quantity": "1/4",
+            "unit": "cup"
+          },
+          {
+            "name": "salt",
+            "quantity": "to taste",
+            "unit": "pinch"
+          },
+          {
+            "name": "black pepper",
+            "quantity": "to taste",
+            "unit": "pinch"
+          }
+        ],
+        "ingredients_metric": [
+          {
+            "name": "olive oil",
+            "quantity": "30",
+            "unit": "ml"
+          },
+          {
+            "name": "onion",
+            "quantity": "1",
+            "unit": "pieces"
+          },
+          {
+            "name": "red bell pepper",
+            "quantity": "1",
+            "unit": "pieces"
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves"
+          },
+          {
+            "name": "canned tomatoes",
+            "quantity": "800",
+            "unit": "g"
+          },
+          {
+            "name": "cumin",
+            "quantity": "5",
+            "unit": "g"
+          },
+          {
+            "name": "paprika",
+            "quantity": "5",
+            "unit": "g"
+          },
+          {
+            "name": "eggs",
+            "quantity": "4",
+            "unit": "pieces"
+          },
+          {
+            "name": "cilantro",
+            "quantity": "15",
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": "to taste",
+            "unit": "pinch"
+          },
+          {
+            "name": "black pepper",
+            "quantity": "to taste",
+            "unit": "pinch"
+          }
+        ],
+        "steps": [
+          "Heat olive oil in a skillet over medium heat.",
+          "Add chopped onion and bell pepper, cook until soft.",
+          "Stir in minced garlic, canned tomatoes, cumin, paprika, salt, and pepper.",
+          "Simmer for 10 minutes, stirring occasionally.",
+          "Create wells in the sauce and crack eggs into each well.",
+          "Cover and cook until eggs are set to your liking.",
+          "Garnish with chopped cilantro before serving."
+        ],
+        "portions": 4
+      },
+      "vegetarian": {
+        "title": "Vegetable and Cheese Omelette",
+        "description": "Start your day with a fluffy omelette packed with colorful vegetables and melted cheese, a classic favorite.",
+        "image_url": "/demo/images/breakfast-vegetarian.webp",
+        "ingredients_us": [
+          {
+            "name": "eggs",
+            "quantity": "8",
+            "unit": "pieces"
+          },
+          {
+            "name": "milk",
+            "quantity": "1/4",
+            "unit": "cup"
+          },
+          {
+            "name": "butter",
+            "quantity": "2",
+            "unit": "tbsp"
+          },
+          {
+            "name": "mushrooms",
+            "quantity": "1",
+            "unit": "cup"
+          },
+          {
+            "name": "spinach",
+            "quantity": "1",
+            "unit": "cup"
+          },
+          {
+            "name": "cheddar cheese",
+            "quantity": "1/2",
+            "unit": "cup"
+          },
+          {
+            "name": "salt",
+            "quantity": "to taste",
+            "unit": "pinch"
+          },
+          {
+            "name": "black pepper",
+            "quantity": "to taste",
+            "unit": "pinch"
+          }
+        ],
+        "ingredients_metric": [
+          {
+            "name": "eggs",
+            "quantity": "8",
+            "unit": "pieces"
+          },
+          {
+            "name": "milk",
+            "quantity": "60",
+            "unit": "ml"
+          },
+          {
+            "name": "butter",
+            "quantity": "30",
+            "unit": "g"
+          },
+          {
+            "name": "mushrooms",
+            "quantity": "100",
+            "unit": "g"
+          },
+          {
+            "name": "spinach",
+            "quantity": "100",
+            "unit": "g"
+          },
+          {
+            "name": "cheddar cheese",
+            "quantity": "60",
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": "to taste",
+            "unit": "pinch"
+          },
+          {
+            "name": "black pepper",
+            "quantity": "to taste",
+            "unit": "pinch"
+          }
+        ],
+        "steps": [
+          "Beat eggs with milk, salt, and pepper.",
+          "Melt butter in a pan and sauté mushrooms until soft.",
+          "Add spinach and cook until wilted.",
+          "Pour egg mixture over vegetables and cook until edges set.",
+          "Sprinkle with cheddar cheese.",
+          "Fold omelette in half and serve warm."
+        ],
+        "portions": 4
+      },
+      "vegan": {
+        "title": "Tropical Fruit Smoothie Bowl",
+        "description": "Enjoy a bright and refreshing start with this creamy, nutrient-packed smoothie bowl topped with fresh fruits and seeds.",
+        "image_url": "/demo/images/breakfast-vegan.webp",
+        "ingredients_us": [
+          {
+            "name": "frozen bananas",
+            "quantity": "2",
+            "unit": "pieces"
+          },
+          {
+            "name": "mango chunks",
+            "quantity": "1",
+            "unit": "cup"
+          },
+          {
+            "name": "coconut milk",
+            "quantity": "1/2",
+            "unit": "cup"
+          },
+          {
+            "name": "chia seeds",
+            "quantity": "2",
+            "unit": "tbsp"
+          },
+          {
+            "name": "granola",
+            "quantity": "1/4",
+            "unit": "cup"
+          },
+          {
+            "name": "fresh berries",
+            "quantity": "1/2",
+            "unit": "cup"
+          }
+        ],
+        "ingredients_metric": [
+          {
+            "name": "frozen bananas",
+            "quantity": "2",
+            "unit": "pieces"
+          },
+          {
+            "name": "mango chunks",
+            "quantity": "150",
+            "unit": "g"
+          },
+          {
+            "name": "coconut milk",
+            "quantity": "120",
+            "unit": "ml"
+          },
+          {
+            "name": "chia seeds",
+            "quantity": "30",
+            "unit": "g"
+          },
+          {
+            "name": "granola",
+            "quantity": "30",
+            "unit": "g"
+          },
+          {
+            "name": "fresh berries",
+            "quantity": "100",
+            "unit": "g"
+          }
+        ],
+        "steps": [
+          "Blend together bananas, mango, and coconut milk until smooth.",
+          "Pour into bowls and top with chia seeds, granola, and berries.",
+          "Serve immediately for a refreshing breakfast."
+        ],
+        "portions": 4
+      }
+    },
+    "lunch": {
+      "default": {
+        "title": "Spicy Chicken Tacos",
+        "description": "Kick up your lunch with these fiery chicken tacos topped with fresh slaw and a splash of lime.",
+        "image_url": "/demo/images/lunch-default.webp",
+        "ingredients_us": [
+          {
+            "name": "chicken breasts",
+            "quantity": "2",
+            "unit": "pieces"
+          },
+          {
+            "name": "taco seasoning",
+            "quantity": "2",
+            "unit": "tbsp"
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp"
+          },
+          {
+            "name": "flour tortillas",
+            "quantity": "8",
+            "unit": "pieces"
+          },
+          {
+            "name": "cabbage slaw",
+            "quantity": "2",
+            "unit": "cups"
+          },
+          {
+            "name": "fresh lime",
+            "quantity": "2",
+            "unit": "pieces"
+          }
+        ],
+        "ingredients_metric": [
+          {
+            "name": "chicken breasts",
+            "quantity": "500",
+            "unit": "g"
+          },
+          {
+            "name": "taco seasoning",
+            "quantity": "30",
+            "unit": "g"
+          },
+          {
+            "name": "olive oil",
+            "quantity": "15",
+            "unit": "ml"
+          },
+          {
+            "name": "flour tortillas",
+            "quantity": "8",
+            "unit": "pieces"
+          },
+          {
+            "name": "cabbage slaw",
+            "quantity": "200",
+            "unit": "g"
+          },
+          {
+            "name": "fresh lime",
+            "quantity": "2",
+            "unit": "pieces"
+          }
+        ],
+        "steps": [
+          "Season chicken with taco seasoning.",
+          "Heat olive oil in a pan and cook chicken until browned and cooked through.",
+          "Warm tortillas in a separate pan.",
+          "Slice chicken and fill tortillas with meat and slaw.",
+          "Squeeze lime juice over tacos before serving."
+        ],
+        "portions": 4
+      },
+      "vegetarian": {
+        "title": "Roasted Vegetable and Quinoa Salad",
+        "description": "A nutritious and colorful salad featuring roasted seasonal vegetables with fluffy quinoa and tangy vinaigrette.",
+        "image_url": "/demo/images/lunch-vegetarian.webp",
+        "ingredients_us": [
+          {
+            "name": "quinoa",
+            "quantity": "1",
+            "unit": "cup"
+          },
+          {
+            "name": "water",
+            "quantity": "2",
+            "unit": "cups"
+          },
+          {
+            "name": "zucchini",
+            "quantity": "1",
+            "unit": "pieces"
+          },
+          {
+            "name": "red bell pepper",
+            "quantity": "1",
+            "unit": "pieces"
+          },
+          {
+            "name": "cherry tomatoes",
+            "quantity": "1",
+            "unit": "cup"
+          },
+          {
+            "name": "olive oil",
+            "quantity": "2",
+            "unit": "tbsp"
+          },
+          {
+            "name": "feta cheese",
+            "quantity": "1/2",
+            "unit": "cup"
+          },
+          {
+            "name": "balsamic vinaigrette",
+            "quantity": "1/4",
+            "unit": "cup"
+          }
+        ],
+        "ingredients_metric": [
+          {
+            "name": "quinoa",
+            "quantity": "180",
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": "480",
+            "unit": "ml"
+          },
+          {
+            "name": "zucchini",
+            "quantity": "1",
+            "unit": "pieces"
+          },
+          {
+            "name": "red bell pepper",
+            "quantity": "1",
+            "unit": "pieces"
+          },
+          {
+            "name": "cherry tomatoes",
+            "quantity": "150",
+            "unit": "g"
+          },
+          {
+            "name": "olive oil",
+            "quantity": "30",
+            "unit": "ml"
+          },
+          {
+            "name": "feta cheese",
+            "quantity": "60",
+            "unit": "g"
+          },
+          {
+            "name": "balsamic vinaigrette",
+            "quantity": "60",
+            "unit": "ml"
+          }
+        ],
+        "steps": [
+          "Cook quinoa in water until fluffy.",
+          "Chop zucchini and red bell pepper.",
+          "Toss vegetables with olive oil and roast until tender.",
+          "Mix quinoa, roasted vegetables, cherry tomatoes, and feta cheese.",
+          "Drizzle with balsamic vinaigrette before serving."
+        ],
+        "portions": 4
+      },
+      "vegan": {
+        "title": "Asian Stir-Fried Tofu Bowls",
+        "description": "Enjoy the umami and freshness of this Asian-inspired stir-fry with crispy tofu and vibrant veggies.",
+        "image_url": "/demo/images/lunch-vegan.webp",
+        "ingredients_us": [
+          {
+            "name": "firm tofu",
+            "quantity": "14",
+            "unit": "oz"
+          },
+          {
+            "name": "soy sauce",
+            "quantity": "3",
+            "unit": "tbsp"
+          },
+          {
+            "name": "sesame oil",
+            "quantity": "1",
+            "unit": "tbsp"
+          },
+          {
+            "name": "ginger",
+            "quantity": "1",
+            "unit": "tsp"
+          },
+          {
+            "name": "broccoli florets",
+            "quantity": "2",
+            "unit": "cups"
+          },
+          {
+            "name": "snap peas",
+            "quantity": "1",
+            "unit": "cup"
+          },
+          {
+            "name": "brown rice",
+            "quantity": "2",
+            "unit": "cups"
+          }
+        ],
+        "ingredients_metric": [
+          {
+            "name": "firm tofu",
+            "quantity": "400",
+            "unit": "g"
+          },
+          {
+            "name": "soy sauce",
+            "quantity": "45",
+            "unit": "ml"
+          },
+          {
+            "name": "sesame oil",
+            "quantity": "15",
+            "unit": "ml"
+          },
+          {
+            "name": "ginger",
+            "quantity": "5",
+            "unit": "g"
+          },
+          {
+            "name": "broccoli florets",
+            "quantity": "200",
+            "unit": "g"
+          },
+          {
+            "name": "snap peas",
+            "quantity": "100",
+            "unit": "g"
+          },
+          {
+            "name": "brown rice",
+            "quantity": "370",
+            "unit": "g"
+          }
+        ],
+        "steps": [
+          "Press and cube tofu, then marinate in soy sauce.",
+          "Cook rice according to instructions.",
+          "Stir-fry tofu in sesame oil with grated ginger until golden.",
+          "Add broccoli and snap peas, stir-fry until just tender.",
+          "Serve over brown rice, drizzled with any remaining marinade."
+        ],
+        "portions": 4
+      }
+    },
+    "dinner": {
+      "default": {
+        "title": "Herb-Crusted Salmon with Asparagus",
+        "description": "A gourmet feast featuring salmon crusted with fresh herbs and served alongside tender asparagus.",
+        "image_url": "/demo/images/dinner-default.webp",
+        "ingredients_us": [
+          {
+            "name": "salmon fillets",
+            "quantity": "4",
+            "unit": "pieces"
+          },
+          {
+            "name": "parsley",
+            "quantity": "1/4",
+            "unit": "cup"
+          },
+          {
+            "name": "dill",
+            "quantity": "1/4",
+            "unit": "cup"
+          },
+          {
+            "name": "lemon zest",
+            "quantity": "1",
+            "unit": "tsp"
+          },
+          {
+            "name": "olive oil",
+            "quantity": "2",
+            "unit": "tbsp"
+          },
+          {
+            "name": "asparagus",
+            "quantity": "1",
+            "unit": "lb"
+          },
+          {
+            "name": "salt",
+            "quantity": "to taste",
+            "unit": "pinch"
+          },
+          {
+            "name": "black pepper",
+            "quantity": "to taste",
+            "unit": "pinch"
+          }
+        ],
+        "ingredients_metric": [
+          {
+            "name": "salmon fillets",
+            "quantity": "600",
+            "unit": "g"
+          },
+          {
+            "name": "parsley",
+            "quantity": "15",
+            "unit": "g"
+          },
+          {
+            "name": "dill",
+            "quantity": "15",
+            "unit": "g"
+          },
+          {
+            "name": "lemon zest",
+            "quantity": "5",
+            "unit": "g"
+          },
+          {
+            "name": "olive oil",
+            "quantity": "30",
+            "unit": "ml"
+          },
+          {
+            "name": "asparagus",
+            "quantity": "500",
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": "to taste",
+            "unit": "pinch"
+          },
+          {
+            "name": "black pepper",
+            "quantity": "to taste",
+            "unit": "pinch"
+          }
+        ],
+        "steps": [
+          "Preheat oven to 400°F (200°C).",
+          "Mix parsley, dill, and lemon zest together.",
+          "Brush salmon with olive oil and press herb mixture on top.",
+          "Season asparagus with salt and pepper, drizzle with olive oil.",
+          "Place salmon and asparagus on a baking sheet and roast for 12-15 minutes.",
+          "Serve warm."
+        ],
+        "portions": 4
+      },
+      "vegetarian": {
+        "title": "Creamy Pumpkin Risotto",
+        "description": "Delight in this creamy and aromatic pumpkin risotto enhanced with the earthiness of sage and Parmesan.",
+        "image_url": "/demo/images/dinner-vegetarian.webp",
+        "ingredients_us": [
+          {
+            "name": "arborio rice",
+            "quantity": "1",
+            "unit": "cup"
+          },
+          {
+            "name": "vegetable broth",
+            "quantity": "4",
+            "unit": "cups"
+          },
+          {
+            "name": "pumpkin puree",
+            "quantity": "1/2",
+            "unit": "cup"
+          },
+          {
+            "name": "onion",
+            "quantity": "1",
+            "unit": "pieces"
+          },
+          {
+            "name": "butter",
+            "quantity": "2",
+            "unit": "tbsp"
+          },
+          {
+            "name": "sage leaves",
+            "quantity": "4",
+            "unit": "pieces"
+          },
+          {
+            "name": "Parmesan cheese",
+            "quantity": "1/2",
+            "unit": "cup"
+          }
+        ],
+        "ingredients_metric": [
+          {
+            "name": "arborio rice",
+            "quantity": "180",
+            "unit": "g"
+          },
+          {
+            "name": "vegetable broth",
+            "quantity": "960",
+            "unit": "ml"
+          },
+          {
+            "name": "pumpkin puree",
+            "quantity": "120",
+            "unit": "g"
+          },
+          {
+            "name": "onion",
+            "quantity": "1",
+            "unit": "pieces"
+          },
+          {
+            "name": "butter",
+            "quantity": "30",
+            "unit": "g"
+          },
+          {
+            "name": "sage leaves",
+            "quantity": "4",
+            "unit": "pieces"
+          },
+          {
+            "name": "Parmesan cheese",
+            "quantity": "60",
+            "unit": "g"
+          }
+        ],
+        "steps": [
+          "Sauté chopped onion in butter until translucent.",
+          "Add rice, stirring to coat in butter.",
+          "Gradually add broth, stirring constantly, until absorbed.",
+          "Mix in pumpkin puree and sage leaves, cook until creamy.",
+          "Stir in Parmesan before serving."
+        ],
+        "portions": 4
+      },
+      "vegan": {
+        "title": "Chickpea and Sweet Potato Curry",
+        "description": "A hearty curry packed with the flavors of India, featuring tender sweet potatoes and protein-rich chickpeas.",
+        "image_url": "/demo/images/dinner-vegan.webp",
+        "ingredients_us": [
+          {
+            "name": "coconut oil",
+            "quantity": "2",
+            "unit": "tbsp"
+          },
+          {
+            "name": "onion",
+            "quantity": "1",
+            "unit": "pieces"
+          },
+          {
+            "name": "curry powder",
+            "quantity": "2",
+            "unit": "tbsp"
+          },
+          {
+            "name": "sweet potatoes",
+            "quantity": "2",
+            "unit": "cups"
+          },
+          {
+            "name": "canned chickpeas",
+            "quantity": "15",
+            "unit": "oz"
+          },
+          {
+            "name": "coconut milk",
+            "quantity": "1",
+            "unit": "cup"
+          },
+          {
+            "name": "cilantro",
+            "quantity": "1/4",
+            "unit": "cup"
+          }
+        ],
+        "ingredients_metric": [
+          {
+            "name": "coconut oil",
+            "quantity": "30",
+            "unit": "ml"
+          },
+          {
+            "name": "onion",
+            "quantity": "1",
+            "unit": "pieces"
+          },
+          {
+            "name": "curry powder",
+            "quantity": "30",
+            "unit": "g"
+          },
+          {
+            "name": "sweet potatoes",
+            "quantity": "300",
+            "unit": "g"
+          },
+          {
+            "name": "canned chickpeas",
+            "quantity": "400",
+            "unit": "g"
+          },
+          {
+            "name": "coconut milk",
+            "quantity": "240",
+            "unit": "ml"
+          },
+          {
+            "name": "cilantro",
+            "quantity": "15",
+            "unit": "g"
+          }
+        ],
+        "steps": [
+          "Heat coconut oil in a pan and sauté onion until soft.",
+          "Add curry powder, stirring until fragrant.",
+          "Stir in diced sweet potatoes and drained chickpeas.",
+          "Pour in coconut milk, simmer until potatoes are tender.",
+          "Garnish with chopped cilantro before serving."
+        ],
+        "portions": 4
+      }
+    },
+    "snack": {
+      "default": {
+        "title": "Crunchy Trail Mix",
+        "description": "A satisfying mix of nuts, seeds, and dried fruits perfect for an energy boost on the go.",
+        "image_url": "/demo/images/snack-default.webp",
+        "ingredients_us": [
+          {
+            "name": "almonds",
+            "quantity": "1",
+            "unit": "cup"
+          },
+          {
+            "name": "cashews",
+            "quantity": "1",
+            "unit": "cup"
+          },
+          {
+            "name": "pumpkin seeds",
+            "quantity": "1/2",
+            "unit": "cup"
+          },
+          {
+            "name": "dried cranberries",
+            "quantity": "1/2",
+            "unit": "cup"
+          },
+          {
+            "name": "dark chocolate chips",
+            "quantity": "1/4",
+            "unit": "cup"
+          }
+        ],
+        "ingredients_metric": [
+          {
+            "name": "almonds",
+            "quantity": "150",
+            "unit": "g"
+          },
+          {
+            "name": "cashews",
+            "quantity": "150",
+            "unit": "g"
+          },
+          {
+            "name": "pumpkin seeds",
+            "quantity": "75",
+            "unit": "g"
+          },
+          {
+            "name": "dried cranberries",
+            "quantity": "75",
+            "unit": "g"
+          },
+          {
+            "name": "dark chocolate chips",
+            "quantity": "50",
+            "unit": "g"
+          }
+        ],
+        "steps": [
+          "Combine all ingredients in a bowl and mix well.",
+          "Store in an airtight container for snacking."
+        ],
+        "portions": 4
+      },
+      "vegetarian": {
+        "title": "Caprese Skewers",
+        "description": "A fresh and savory snack that combines cherry tomatoes, mozzarella, and basil for a burst of flavor.",
+        "image_url": "/demo/images/snack-vegetarian.webp",
+        "ingredients_us": [
+          {
+            "name": "cherry tomatoes",
+            "quantity": "1",
+            "unit": "cup"
+          },
+          {
+            "name": "mozzarella balls",
+            "quantity": "1",
+            "unit": "cup"
+          },
+          {
+            "name": "fresh basil leaves",
+            "quantity": "1/2",
+            "unit": "cup"
+          },
+          {
+            "name": "balsamic glaze",
+            "quantity": "2",
+            "unit": "tbsp"
+          }
+        ],
+        "ingredients_metric": [
+          {
+            "name": "cherry tomatoes",
+            "quantity": "150",
+            "unit": "g"
+          },
+          {
+            "name": "mozzarella balls",
+            "quantity": "150",
+            "unit": "g"
+          },
+          {
+            "name": "fresh basil leaves",
+            "quantity": "15",
+            "unit": "g"
+          },
+          {
+            "name": "balsamic glaze",
+            "quantity": "30",
+            "unit": "ml"
+          }
+        ],
+        "steps": [
+          "Thread cherry tomatoes, mozzarella balls, and basil leaves onto skewers.",
+          "Drizzle with balsamic glaze before serving."
+        ],
+        "portions": 4
+      },
+      "vegan": {
+        "title": "Spicy Roasted Chickpeas",
+        "description": "These crunchy and spicy roasted chickpeas are a satisfying and healthy vegan snack.",
+        "image_url": "/demo/images/snack-vegan.webp",
+        "ingredients_us": [
+          {
+            "name": "canned chickpeas",
+            "quantity": "15",
+            "unit": "oz"
+          },
+          {
+            "name": "olive oil",
+            "quantity": "2",
+            "unit": "tbsp"
+          },
+          {
+            "name": "smoked paprika",
+            "quantity": "1",
+            "unit": "tsp"
+          },
+          {
+            "name": "cayenne pepper",
+            "quantity": "1/2",
+            "unit": "tsp"
+          },
+          {
+            "name": "salt",
+            "quantity": "to taste",
+            "unit": "pinch"
+          }
+        ],
+        "ingredients_metric": [
+          {
+            "name": "canned chickpeas",
+            "quantity": "400",
+            "unit": "g"
+          },
+          {
+            "name": "olive oil",
+            "quantity": "30",
+            "unit": "ml"
+          },
+          {
+            "name": "smoked paprika",
+            "quantity": "5",
+            "unit": "g"
+          },
+          {
+            "name": "cayenne pepper",
+            "quantity": "2",
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": "to taste",
+            "unit": "pinch"
+          }
+        ],
+        "steps": [
+          "Preheat oven to 400°F (200°C).",
+          "Drain and rinse chickpeas, then pat dry.",
+          "Toss chickpeas with olive oil, paprika, cayenne pepper, and salt.",
+          "Spread on a baking sheet and roast for 30-35 minutes until crispy.",
+          "Cool slightly before serving."
+        ],
+        "portions": 4
+      }
+    }
+  }
+}

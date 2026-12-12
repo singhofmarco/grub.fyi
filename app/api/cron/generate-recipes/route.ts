@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
 import { verifyCronSecret } from '@/lib/cron-auth'
+import { isDemoMode } from '@/lib/demo-mode'
 import { getDateKey, recipesExistForDate, uploadRecipes, uploadImage } from '@/lib/blob'
 import { generateAllRecipes } from '@/lib/ai/generate-recipe'
 import { generateAndOptimizeRecipeImage } from '@/lib/ai/generate-recipe-image'
@@ -13,6 +14,14 @@ export const maxDuration = 300
 const REQUIRED_CRON_ENV = ['CRON_SECRET', 'BLOB_READ_WRITE_TOKEN', 'OPENAI_API_KEY'] as const
 
 export async function GET(request: Request) {
+  // The demo serves saved recipes only, so it never calls the models.
+  if (isDemoMode()) {
+    return NextResponse.json(
+      { error: 'Recipe generation is disabled in demo mode' },
+      { status: 404 }
+    )
+  }
+
   if (!verifyCronSecret(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }

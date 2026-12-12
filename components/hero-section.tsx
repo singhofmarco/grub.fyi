@@ -1,9 +1,10 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { ChefHat, Leaf, RefreshCw, Sparkles } from 'lucide-react'
+import { Archive, ChefHat, Leaf, RefreshCw, Sparkles } from 'lucide-react'
 import { CurrentDay } from './current-day'
 import { CountdownTimer } from './countdown-timer'
+import { formatDemoDate, isDemoMode } from '@/lib/demo-mode'
 
 interface HeroSectionProps {
   /**
@@ -14,6 +15,8 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ dateKey }: HeroSectionProps) {
+  const demo = isDemoMode()
+
   return (
     <section className="mx-auto max-w-4xl px-4 pt-6 pb-4 sm:px-6 sm:pt-8 sm:pb-6">
       <motion.div
@@ -45,7 +48,17 @@ export function HeroSection({ dateKey }: HeroSectionProps) {
         <div className="relative z-10">
           {/* Date display at the top */}
           <div className="mb-4">
-            <CurrentDay dateKey={dateKey} />
+            {demo && dateKey ? (
+              <p className="flex items-center gap-2 font-serif text-sm font-medium text-muted-foreground sm:text-base">
+                <Archive className="h-4 w-4" aria-hidden />
+                <span>
+                  Archived demo · Recipes from{' '}
+                  <time dateTime={dateKey}>{formatDemoDate(dateKey)}</time>
+                </span>
+              </p>
+            ) : (
+              <CurrentDay dateKey={dateKey} />
+            )}
           </div>
 
           <div className="mb-3 flex items-center gap-2">
@@ -62,26 +75,37 @@ export function HeroSection({ dateKey }: HeroSectionProps) {
             </h1>
           </div>
 
-          <p className="mb-4 text-sm leading-relaxed text-muted-foreground sm:text-base sm:leading-relaxed">
-            Can&apos;t decide what to cook? Fresh recipes delivered every day—breakfast, lunch,
-            dinner, and snacks. These recipes refresh daily, so check back tomorrow for new
-            inspiration.
-          </p>
+          {demo ? (
+            <p className="mb-4 text-sm leading-relaxed text-muted-foreground sm:text-base sm:leading-relaxed">
+              grub.fyi generated a fresh set of recipes with AI every day—breakfast, lunch, dinner,
+              and snacks. Daily generation is switched off now, so this demo shows one saved day.
+            </p>
+          ) : (
+            <>
+              <p className="mb-4 text-sm leading-relaxed text-muted-foreground sm:text-base sm:leading-relaxed">
+                Can&apos;t decide what to cook? Fresh recipes delivered every day—breakfast, lunch,
+                dinner, and snacks. These recipes refresh daily, so check back tomorrow for new
+                inspiration.
+              </p>
 
-          {/* Countdown timer */}
-          <div className="mb-4">
-            <CountdownTimer dateKey={dateKey} />
-          </div>
+              {/* Countdown timer */}
+              <div className="mb-4">
+                <CountdownTimer dateKey={dateKey} />
+              </div>
+            </>
+          )}
 
           <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground sm:text-sm">
             <div className="flex items-center gap-1.5">
               <Leaf className="h-4 w-4 text-primary" />
               <span>Vegetarian & Vegan options</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <RefreshCw className="h-4 w-4 text-primary" />
-              <span>New recipes daily</span>
-            </div>
+            {!demo && (
+              <div className="flex items-center gap-1.5">
+                <RefreshCw className="h-4 w-4 text-primary" />
+                <span>New recipes daily</span>
+              </div>
+            )}
             <div className="flex items-center gap-1.5">
               <Sparkles className="h-4 w-4 text-primary" />
               <span>AI-powered variety</span>
